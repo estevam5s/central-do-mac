@@ -1,0 +1,17 @@
+{
+  "name": "mac-control",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Painel local de controle e limpeza do macOS",
+  "scripts": {
+    "dev": "next dev -H 127.0.0.1 -p ${PORT:-4177}",
+    "build": "next build",
+    "start": "next start -H 127.0.0.1 -p ${PORT:-4177}"
+  },
+  "dependencies": {
+    "next": "^15.5.4",
+    "react": "^19.1.1",
+    "react-dom": "^19.1.1",
+    "lucide-react": "^0.544.0"
+  }
+}

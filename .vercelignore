@@ -1,0 +1,5 @@
+build/
+menubar/
+*.sh
+bin/
+README.md
