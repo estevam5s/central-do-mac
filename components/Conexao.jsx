@@ -11,6 +11,10 @@ export function ProvedorConexao({ children }) {
   const [estado, setEstado] = useState('verificando');
   const [agente, setAgente] = useState(null);
   const [erro, setErro] = useState(null);
+  // No servidor nao existe navegador, entao ehLocal() responde diferente do
+  // cliente. Decidir o que renderizar antes de montar quebra a hidratacao.
+  const [montado, setMontado] = useState(false);
+  useEffect(() => setMontado(true), []);
 
   const testar = async () => {
     setEstado('verificando');
@@ -25,11 +29,13 @@ export function ProvedorConexao({ children }) {
   };
   useEffect(() => { testar(); }, []);
 
-  return (
-    <Ctx.Provider value={{ estado, agente, erro, recarregar: testar }}>
-      {estado === 'conectado' || ehLocal() && estado === 'verificando' ? children : <Portao estado={estado} erro={erro} aoTentar={testar} />}
-    </Ctx.Provider>
-  );
+  const conteudo = !montado
+    ? <div className="portao"><span className="spin" /></div>
+    : estado === 'conectado' || (ehLocal() && estado === 'verificando')
+      ? children
+      : <Portao estado={estado} erro={erro} aoTentar={testar} />;
+
+  return <Ctx.Provider value={{ estado, agente, erro, recarregar: testar }}>{conteudo}</Ctx.Provider>;
 }
 
 /** Indicador compacto para a barra lateral. */

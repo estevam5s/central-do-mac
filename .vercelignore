@@ -1,5 +1,6 @@
+# nao vai para a nuvem: so faz sentido no agente local
 build/
 menubar/
 *.sh
-bin/
+bin/ambiente.sh
 README.md

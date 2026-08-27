@@ -1,8 +1,7 @@
 'use client';
 import { useEffect, useState, Fragment } from 'react';
 import { Package, Trash2, RefreshCw, TriangleAlert, Boxes, ChevronDown } from 'lucide-react';
-import { base, getToken, ehLocal } from '@/lib/cliente';
-import { api } from '@/lib/cliente';
+import { api, base, getToken, ehLocal } from '@/lib/cliente';
 import { bytes, tempo, Carregando, Cabecalho, Copiar } from '@/components/ui';
 import Apagar from '@/components/Apagar';
 

@@ -1,12 +1,14 @@
 {
   "name": "mac-control",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "private": true,
   "description": "Painel local de controle e limpeza do macOS",
   "scripts": {
     "dev": "next dev -H 127.0.0.1 -p ${PORT:-4177}",
     "build": "next build",
-    "start": "next start -H 127.0.0.1 -p ${PORT:-4177}"
+    "start": "next start -H 127.0.0.1 -p ${PORT:-4177}",
+    "checar": "node bin/checar-imports.mjs",
+    "prebuild": "node bin/checar-imports.mjs"
   },
   "dependencies": {
     "next": "^15.5.4",

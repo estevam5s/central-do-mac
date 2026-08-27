@@ -5,6 +5,7 @@ import {
   HardDrive, MemoryStick, Clock, BatteryMedium, RefreshCw, Cpu,
   Radio, ArrowDownUp, Layers, CircleStop, Gauge, Thermometer, ChevronRight,
 } from 'lucide-react';
+import { api } from '@/lib/cliente';
 import { bytes, Bar, Carregando, Cabecalho } from '@/components/ui';
 import Encerrar from '@/components/Encerrar';
 
