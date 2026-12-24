@@ -1,0 +1,24 @@
+{
+  "name": "Central do Mac",
+  "short_name": "Central",
+  "description": "Painel de inspecao, limpeza e controle do seu Mac",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#0b0c0f",
+  "theme_color": "#0b0c0f",
+  "orientation": "any",
+  "lang": "pt-BR",
+  "categories": ["utilities", "productivity"],
+  "icons": [
+    { "src": "/icone-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icone-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icone-1024.png", "sizes": "1024x1024", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Armazenamento", "url": "/armazenamento" },
+    { "name": "Processos", "url": "/processos" },
+    { "name": "Portas", "url": "/portas" },
+    { "name": "Limpeza", "url": "/limpeza" }
+  ]
+}

@@ -1,0 +1,43 @@
+# dependencias e build
+node_modules/
+.next/
+out/
+dist/
+
+# deploy
+.vercel/
+
+# segredos e estado local (nunca versionar)
+.env
+.env.*
+*.pem
+*.key
+
+# artefatos gerados
+build/CentralDoMac.icns
+build/CentralDoMac.iconset/
+build/*.app/
+public/icone-192.png
+public/icone-512.png
+public/apple-touch-icon.png
+public/favicon.png
+
+# macOS
+.DS_Store
+._*
+.Spotlight-V100
+.Trashes
+
+# logs
+*.log
+
+dados-vps.md
+contabo.md
+# credenciais da VPS e afins (nunca versionar)
+*credenciais*
+*.credentials
+segredos/
+.buildinfo
+
+# token do GitHub
+key-github.md

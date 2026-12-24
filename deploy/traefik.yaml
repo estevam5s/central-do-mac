@@ -1,0 +1,50 @@
+# 12/12/2026: Central do Mac (conteiner central-do-mac, /opt/central-do-mac).
+# DNS: A mac.estevamsouza.com.br -> 77.216.203.35 (Registro.br). Reserva: central-do-mac.sak6tb.easypanel.host
+# (curinga do EasyPanel). Roteadores separados: se um certificado falhar, o outro segue.
+# Gerado por deploy/publicar-vps.sh a partir do repositorio central-do-mac. Nao edite aqui.
+http:
+  middlewares:
+    central-ratelimit:
+      rateLimit:
+        average: 60
+        period: 1s
+        burst: 120
+  routers:
+    https-central-do-mac:
+      rule: "Host(`mac.estevamsouza.com.br`)"
+      service: central-do-mac
+      entryPoints: [https]
+      priority: 100
+      middlewares: [seguranca-estevam@file, compressao-estevam@file, central-ratelimit]
+      tls:
+        certResolver: letsencrypt
+    http-central-do-mac:
+      rule: "Host(`mac.estevamsouza.com.br`)"
+      service: central-do-mac
+      entryPoints: [http]
+      priority: 100
+      middlewares: [redirect-to-https@file]
+    https-central-do-mac-ep:
+      rule: "Host(`central-do-mac.sak6tb.easypanel.host`)"
+      service: central-do-mac
+      entryPoints: [https]
+      priority: 100
+      middlewares: [seguranca-estevam@file, compressao-estevam@file, central-ratelimit]
+      tls:
+        certResolver: letsencrypt
+    http-central-do-mac-ep:
+      rule: "Host(`central-do-mac.sak6tb.easypanel.host`)"
+      service: central-do-mac
+      entryPoints: [http]
+      priority: 100
+      middlewares: [redirect-to-https@file]
+  services:
+    central-do-mac:
+      loadBalancer:
+        passHostHeader: true
+        healthCheck:
+          path: /healthz
+          interval: 30s
+          timeout: 4s
+        servers:
+          - url: "http://central-do-mac:3000/"

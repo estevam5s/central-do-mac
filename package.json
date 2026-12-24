@@ -1,0 +1,23 @@
+{
+  "name": "mac-control",
+  "version": "4.0.0",
+  "private": true,
+  "description": "Central de controle do macOS: agente local + interface na VPS (mac.estevamsouza.com.br) ligada por tunel SSH",
+  "scripts": {
+    "dev": "next dev -H 127.0.0.1 -p ${PORT:-4177}",
+    "build": "next build",
+    "start": "next start -H 127.0.0.1 -p ${PORT:-4177}",
+    "checar": "node bin/checar-imports.mjs",
+    "prebuild": "node bin/checar-imports.mjs && node bin/versao.mjs",
+    "publicar": "./deploy/publicar-vps.sh",
+    "instalar-mac": "./bin/instalar-mac.sh"
+  },
+  "dependencies": {
+    "lucide-react": "^0.544.0",
+    "next": "^15.5.4",
+    "react": "^19.1.1",
+    "react-dom": "^19.1.1",
+    "simple-icons": "^16.28.0",
+    "three": "^0.185.1"
+  }
+}
