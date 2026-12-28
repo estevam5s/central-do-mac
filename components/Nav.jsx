@@ -6,7 +6,7 @@ import {
   Gauge, HardDrive, FolderTree, Sparkles, Package, Terminal, Activity,
   ScrollText, ShieldCheck, Cpu, Radio, PanelLeftClose, PanelLeft,
   Rocket, Files, Download, Menu, X, BatteryMedium, Info, Server, PackagePlus,
-  Bot, Smartphone, Layers, History, Search, Trash,
+  Bot, Smartphone, Layers, History, Search, Trash, ArrowLeft,
 } from 'lucide-react';
 import { Selo } from '@/components/Conexao';
 import { ehLocal } from '@/lib/cliente';
@@ -161,6 +161,14 @@ export default function Nav() {
             <div className="empty" style={{ padding: '18px 8px', fontSize: 12 }}>Nada com esse nome.</div>
           )}
         </div>
+
+        {/* na nuvem, o site publico mora em /conhecer; no agente local ele nao existe */}
+        {montado && !ehLocal() && (
+          <a href="/conhecer" className="navitem voltar-site" title="Voltar ao site">
+            <ArrowLeft size={16} className="navicon" />
+            {!fechado && <span className="navtxt">Voltar ao site</span>}
+          </a>
+        )}
 
         {!fechado && (
           <div className="side-rodape">

@@ -1,9 +1,9 @@
 'use client';
 import { useEffect, useState, createContext, useContext } from 'react';
-import { Wifi, WifiOff, Link2, Check, X, Laptop, TriangleAlert, Stethoscope, CircleCheck, CircleX, ExternalLink, Chrome } from 'lucide-react';
+import { Wifi, WifiOff, Link2, Check, X, Laptop, TriangleAlert, Stethoscope, CircleCheck, CircleX, ExternalLink, Chrome, ArrowLeft } from 'lucide-react';
 import { verificar, setPareamento, limparPareamento, getToken, porta, ehLocal, destino } from '@/lib/cliente';
 
-const PASTA = '/Volumes/Quantix/Document-macos/sistemas/mac-control';
+const PASTA = '~/ferramentas/mac-control';
 import { diagnosticar, navegador } from '@/lib/diagnostico';
 
 const Ctx = createContext({ estado: 'verificando', agente: null, recarregar: () => {} });
@@ -107,6 +107,9 @@ function Portao({ estado, erro, aoTentar }) {
   return (
     <div className="portao">
       <div className="portao-card">
+        {!ehLocal() && (
+          <a className="btn ghost sm" href="/conhecer" style={{ marginBottom: 14 }}><ArrowLeft size={14} /> Voltar ao site</a>
+        )}
         <div className="row" style={{ gap: 10, marginBottom: 6 }}>
           <span className="brand-mark"><Laptop size={16} /></span>
           <div>

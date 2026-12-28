@@ -606,3 +606,10 @@ tr.saindo {
   .versao-marca { left: -18px; }
   .mudanca { flex-direction: column; gap: 5px; }
 }
+
+/* saida para o site publico, acima do rodape da barra */
+.voltar-site { margin: 0 8px 8px; }
+
+/* o trecho de comando rola por dentro, sem alargar a tela no celular */
+.portao, .portao-card { min-width: 0; max-width: 100%; }
+.portao pre.code { overflow-x: auto; max-width: 100%; }
