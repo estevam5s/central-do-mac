@@ -17,10 +17,6 @@ dist/
 build/CentralDoMac.icns
 build/CentralDoMac.iconset/
 build/*.app/
-public/icone-192.png
-public/icone-512.png
-public/apple-touch-icon.png
-public/favicon.png
 
 # macOS
 .DS_Store
