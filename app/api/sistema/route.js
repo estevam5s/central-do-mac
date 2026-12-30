@@ -5,30 +5,30 @@ export const dynamic = 'force-dynamic';
 
 /** Categorias do system_profiler que valem a pena, agrupadas por assunto. */
 export const CATEGORIAS = {
-  hardware:   { tipo: 'SPHardwareDataType',        rotulo: 'Hardware',            grupo: 'Maquina' },
-  memoria:    { tipo: 'SPMemoryDataType',          rotulo: 'Memoria',             grupo: 'Maquina' },
-  energia:    { tipo: 'SPPowerDataType',           rotulo: 'Energia e bateria',   grupo: 'Maquina' },
-  telas:      { tipo: 'SPDisplaysDataType',        rotulo: 'Telas e GPU',         grupo: 'Maquina' },
-  audio:      { tipo: 'SPAudioDataType',           rotulo: 'Audio',               grupo: 'Maquina' },
-  camera:     { tipo: 'SPCameraDataType',          rotulo: 'Camera',              grupo: 'Maquina' },
+  hardware:   { tipo: 'SPHardwareDataType',        rotulo: 'Hardware',            grupo: 'Máquina' },
+  memoria:    { tipo: 'SPMemoryDataType',          rotulo: 'Memória',             grupo: 'Máquina' },
+  energia:    { tipo: 'SPPowerDataType',           rotulo: 'Energia e bateria',   grupo: 'Máquina' },
+  telas:      { tipo: 'SPDisplaysDataType',        rotulo: 'Telas e GPU',         grupo: 'Máquina' },
+  audio:      { tipo: 'SPAudioDataType',           rotulo: 'Áudio',               grupo: 'Máquina' },
+  camera:     { tipo: 'SPCameraDataType',          rotulo: 'Câmera',              grupo: 'Máquina' },
   bluetooth:  { tipo: 'SPBluetoothDataType',       rotulo: 'Bluetooth',           grupo: 'Conectividade' },
   rede:       { tipo: 'SPNetworkDataType',         rotulo: 'Interfaces de rede',  grupo: 'Conectividade' },
   wifi:       { tipo: 'SPAirPortDataType',         rotulo: 'Wi-Fi',               grupo: 'Conectividade' },
   ethernet:   { tipo: 'SPEthernetDataType',        rotulo: 'Ethernet',            grupo: 'Conectividade' },
-  firewall:   { tipo: 'SPFirewallDataType',        rotulo: 'Firewall',            grupo: 'Seguranca' },
+  firewall:   { tipo: 'SPFirewallDataType',        rotulo: 'Firewall',            grupo: 'Segurança' },
   nvme:       { tipo: 'SPNVMeDataType',            rotulo: 'Disco NVMe',          grupo: 'Armazenamento' },
   storage:    { tipo: 'SPStorageDataType',         rotulo: 'Volumes',             grupo: 'Armazenamento' },
   usb:        { tipo: 'SPUSBDataType',             rotulo: 'USB',                 grupo: 'Armazenamento' },
   thunderbolt:{ tipo: 'SPThunderboltDataType',     rotulo: 'Thunderbolt',         grupo: 'Armazenamento' },
   software:   { tipo: 'SPSoftwareDataType',        rotulo: 'Sistema operacional', grupo: 'Software' },
-  instalacoes:{ tipo: 'SPInstallHistoryDataType',  rotulo: 'Historico de instalacoes', grupo: 'Software' },
-  extensoes:  { tipo: 'SPExtensionsDataType',      rotulo: 'Extensoes do kernel', grupo: 'Software' },
+  instalacoes:{ tipo: 'SPInstallHistoryDataType',  rotulo: 'Histórico de instalações', grupo: 'Software' },
+  extensoes:  { tipo: 'SPExtensionsDataType',      rotulo: 'Extensões do kernel', grupo: 'Software' },
   aplicativos:{ tipo: 'SPApplicationsDataType',    rotulo: 'Aplicativos',         grupo: 'Software' },
   frameworks: { tipo: 'SPFrameworksDataType',      rotulo: 'Frameworks',          grupo: 'Software' },
-  perfis:     { tipo: 'SPConfigurationProfileDataType', rotulo: 'Perfis de configuracao', grupo: 'Seguranca' },
-  diagnostico:{ tipo: 'SPDiagnosticsDataType',     rotulo: 'Diagnostico',         grupo: 'Seguranca' },
+  perfis:     { tipo: 'SPConfigurationProfileDataType', rotulo: 'Perfis de configuração', grupo: 'Segurança' },
+  diagnostico:{ tipo: 'SPDiagnosticsDataType',     rotulo: 'Diagnóstico',         grupo: 'Segurança' },
   impressoras:{ tipo: 'SPPrintersDataType',        rotulo: 'Impressoras',         grupo: 'Conectividade' },
-  idiomas:    { tipo: 'SPInternationalDataType',   rotulo: 'Idioma e regiao',     grupo: 'Software' },
+  idiomas:    { tipo: 'SPInternationalDataType',   rotulo: 'Idioma e região',     grupo: 'Software' },
   acessibilidade: { tipo: 'SPUniversalAccessDataType', rotulo: 'Acessibilidade',  grupo: 'Software' },
 };
 
@@ -82,7 +82,7 @@ export async function GET(req) {
   const r = await run('system_profiler', ['-json', '-detailLevel', detalhe, cat.tipo], { timeout: 120000 });
   let dados;
   try { dados = JSON.parse(r.stdout); } catch {
-    return Response.json({ error: 'O system_profiler nao devolveu JSON valido.', bruto: r.stderr.slice(0, 200) }, { status: 500 });
+    return Response.json({ error: 'O system_profiler não devolveu JSON valido.', bruto: r.stderr.slice(0, 200) }, { status: 500 });
   }
 
   const lista = dados[cat.tipo] || [];

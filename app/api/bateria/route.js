@@ -8,96 +8,96 @@ function ioregNum(saida, chave) {
   return m ? Number(m[1]) : null;
 }
 
-/** Dicas geradas a partir do estado real da maquina, nao uma lista fixa. */
+/** Dicas geradas a partir do estado real da máquina, nao uma lista fixa. */
 function dicas(ctx) {
   const d = [];
   const add = (peso, titulo, texto, acao) => d.push({ peso, titulo, texto, acao });
 
   if (ctx.saude !== null && ctx.saude < 80) {
     add('alto', 'Bateria abaixo de 80% da capacidade original',
-      `Ela entrega ${ctx.saude}% do que entregava nova. A Apple considera essa a fronteira para troca. Com ${ctx.ciclos} ciclos, o desgaste ja e esperado.`,
+      `Ela entrega ${ctx.saude}% do que entregava nova. A Apple considera essa a fronteira para troca. Com ${ctx.ciclos} ciclos, o desgaste já é esperado.`,
       'Agende a troca em support.apple.com/mac/repair');
   } else if (ctx.ciclos > 800) {
     add('medio', `${ctx.ciclos} ciclos de carga`,
-      'MacBooks modernos sao avaliados para 1000 ciclos mantendo 80% da capacidade. Voce esta na reta final desse projeto.',
+      'MacBooks modernos são avaliados para 1000 ciclos mantendo 80% da capacidade. Você está na reta final desse projeto.',
       'Comece a planejar a troca');
   }
 
   if (ctx.condicao && !['Normal', 'Good', 'Boa', 'Normal '].includes(ctx.condicao)) {
-    add('alto', `Condicao da bateria: ${ctx.condicao}`,
+    add('alto', `Condição da bateria: ${ctx.condicao}`,
       'O macOS marcou a bateria como fora do normal. Isso costuma vir antes de desligamentos inesperados.',
-      'Leve para assistencia');
+      'Leve para a assistência');
   }
 
   if (ctx.tempC !== null && ctx.tempC > 35) {
     add('medio', `Bateria a ${ctx.tempC.toFixed(1)} graus`,
-      'Calor e o que mais envelhece bateria de litio. Acima de 35 graus o desgaste acelera bastante.',
-      'Tire de superficies moles e verifique processos pesados');
+      'Calor é o que mais envelhece bateria de lítio. Acima de 35 graus o desgaste acelera bastante.',
+      'Tire de superfícies moles e verifique processos pesados');
   }
 
   if (!ctx.otimizada) {
     add('medio', 'Carregamento otimizado desligado',
-      'Com ele ligado, o Mac segura a carga em 80% e so completa perto da hora que voce costuma usar. Isso reduz o tempo em carga cheia, que e onde a bateria mais sofre.',
-      'Ajustes do Sistema, Bateria, Saude da bateria');
+      'Com ele ligado, o Mac segura a carga em 80% e só completa perto da hora que você costuma usar. Isso reduz o tempo em carga cheia, que é onde a bateria mais sofre.',
+      'Ajustes do Sistema, Bateria, Saúde da bateria');
   }
 
   if (ctx.lowPower === 0 && ctx.naTomada === false && ctx.percentual < 30) {
     add('medio', 'Abaixo de 30% sem modo de baixo consumo',
-      'O modo de baixo consumo reduz brilho, frequencia da CPU e atividade em segundo plano.',
+      'O modo de baixo consumo reduz brilho, frequência da CPU e atividade em segundo plano.',
       'Ajustes do Sistema, Bateria, Modo de baixo consumo');
   }
 
-  if (ctx.memPressao > 0.25) {
-    add('alto', 'Pressao de memoria alta',
-      `${ctx.memComprimidaTxt} estao comprimidos e o sistema recorre ao disco. Isso gasta CPU, bateria e desgasta o SSD.`,
+  if (ctx.memPressão > 0.25) {
+    add('alto', 'Pressão de memoria alta',
+      `${ctx.memComprimidaTxt} estão comprimidos e o sistema recorre ao disco. Isso gasta CPU, bateria e desgasta o SSD.`,
       'Feche abas e apps pesados, ou veja a rota Processos');
   }
 
   if (ctx.discoUso > 0.9) {
     add('alto', 'Disco acima de 90%',
-      'Com pouco espaco o macOS perde area para swap e cache, e a maquina fica visivelmente mais lenta.',
+      'Com pouco espaço o macOS perde área para swap e cache, e a máquina fica visivelmente mais lenta.',
       'Use a rota Limpeza');
   } else if (ctx.discoUso > 0.8) {
     add('medio', 'Disco acima de 80%',
-      'Ainda funciona, mas o desempenho de escrita do SSD comeca a cair quando sobra pouco espaco livre.',
+      'Ainda funciona, mas o desempenho de escrita do SSD começa a cair quando sobra pouco espaço livre.',
       'Use a rota Limpeza');
   }
 
   if (ctx.termico && Number(ctx.termico) < 100) {
     add('alto', `CPU limitada a ${ctx.termico}% por calor`,
-      'O Mac esta reduzindo a frequencia para nao superaquecer. Tudo fica mais lento enquanto isso durar.',
+      'O Mac está reduzindo a frequência para nao superaquecer. Tudo fica mais lento enquanto isso durar.',
       'Verifique ventilacao e processos em Processos');
   }
 
   if (ctx.loginItems > 6) {
     add('medio', `${ctx.loginItems} programas abrem no login`,
-      'Cada um consome memoria e CPU desde o boot, mesmo sem voce usar.',
+      'Cada um consome memoria e CPU desde o boot, mesmo sem você usar.',
       'Veja a rota Inicializacao');
   }
 
   if (ctx.uptimeDias > 10) {
-    add('baixo', `Ligado ha ${ctx.uptimeDias} dias sem reiniciar`,
+    add('baixo', `Ligado há ${ctx.uptimeDias} dias sem reiniciar`,
       'Reiniciar de vez em quando libera memoria presa, aplica atualizacoes pendentes e resolve lentidao acumulada.',
       'Reinicie quando puder');
   }
 
   if (ctx.swapUsado > 2 * 1024 ** 3) {
     add('medio', 'Uso pesado de swap',
-      'O sistema esta usando o disco como memoria. Isso e ordens de grandeza mais lento que RAM.',
+      'O sistema está usando o disco como memoria. Isso e ordens de grandeza mais lento que RAM.',
       'Feche o que nao estiver usando');
   }
 
   if (ctx.saude !== null && ctx.saude >= 90 && ctx.ciclos < 300) {
     add('bom', 'Bateria em otimo estado',
-      `${ctx.saude}% da capacidade original com ${ctx.ciclos} ciclos. Para manter assim: evite deixar em 100% na tomada o dia inteiro e nao deixe descarregar ate zero com frequencia.`, null);
+      `${ctx.saude}% da capacidade original com ${ctx.ciclos} ciclos. Para manter assim: evite deixar em 100% na tomada o dia inteiro e nao deixe descarregar ate zero com frequência.`, null);
   }
-  if (ctx.discoUso < 0.7 && ctx.memPressao < 0.15) {
+  if (ctx.discoUso < 0.7 && ctx.memPressão < 0.15) {
     add('bom', 'Memoria e disco folgados',
-      `Disco em ${Math.round(ctx.discoUso * 100)}% e pressao de memoria baixa. E assim que a maquina rende o maximo.`, null);
+      `Disco em ${Math.round(ctx.discoUso * 100)}% e pressao de memoria baixa. E assim que a máquina rende o maximo.`, null);
   }
   if (!d.length) {
     add('bom', 'Nada a corrigir agora',
-      'Bateria, memoria, disco e temperatura estao em faixas saudaveis.', null);
+      'Bateria, memoria, disco e temperatura estão em faixas saudaveis.', null);
   }
   return d;
 }
@@ -148,7 +148,7 @@ export async function GET() {
   const pag = {};
   for (const l of vm.stdout.split('\n')) {
     const m = l.match(/^(.+?):\s+(\d+)\.?$/);
-    if (m) pag[m[1].trim()] = Number(m[2]) * 4096;
+    if (m) pag[m[1].trim()] = Number(m[2]) * (Number(vm.stdout.match(/page size of (\d+)/)?.[1]) || 4096);
   }
   const totalMem = os.totalmem();
   const comprimida = pag['Pages occupied by compressor'] || 0;
@@ -164,7 +164,7 @@ export async function GET() {
 
   const ctx = {
     saude, ciclos, condicao, tempC, otimizada, naTomada, percentual, termico, loginItems,
-    memPressao: (comprimida + swapUsado) / totalMem,
+    memPressão: (comprimida + swapUsado) / totalMem,
     memComprimidaTxt: `${(comprimida / 1024 ** 3).toFixed(1)} GB`,
     discoUso, swapUsado, uptimeDias: Math.floor(os.uptime() / 86400),
     lowPower: Number((pmsetSched.stdout.match(/lowpowermode\s+(\d)/) || [])[1] ?? 0),
@@ -181,7 +181,7 @@ export async function GET() {
     },
     sistema: {
       memoriaTotal: totalMem, memoriaComprimida: comprimida, swapUsado,
-      pressaoMemoria: ctx.memPressao, discoUso, termico,
+      pressaoMemoria: ctx.memPressão, discoUso, termico,
       loginItems, uptimeSeg: os.uptime(),
     },
     dicas: dicas(ctx),

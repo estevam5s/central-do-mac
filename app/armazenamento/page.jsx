@@ -23,10 +23,10 @@ export default function Armazenamento() {
     setCarregando(true); setErro(''); setD(null);
     api(`/api/du?path=${encodeURIComponent(p)}`)
       .then((j) => {
-        if (j.error) { setErro(j.error); avisar({ tipo: 'erro', titulo: 'Nao consegui medir', texto: j.error }); return; }
+        if (j.error) { setErro(j.error); avisar({ tipo: 'erro', titulo: 'Não consegui medir', texto: j.error }); return; }
         setD(j);
       })
-      .catch((e) => { setErro(e.detalhe); avisar({ tipo: 'erro', titulo: 'Nao consegui medir', texto: e.detalhe }); })
+      .catch((e) => { setErro(e.detalhe); avisar({ tipo: 'erro', titulo: 'Não consegui medir', texto: e.detalhe }); })
       .finally(() => setCarregando(false));
   }, []);
 
@@ -38,7 +38,7 @@ export default function Armazenamento() {
     <div className="fade">
       <Cabecalho
         titulo="Armazenamento"
-        sub="Mede o tamanho real de cada subpasta com du -sk -x -d 1. Clique para descer um nivel. Pastas grandes levam alguns segundos."
+        sub="Mede o tamanho real de cada subpasta com du -sk -x -d 1. Clique para descer um nível. Pastas grandes levam alguns segundos."
         acao={<button className="btn" onClick={() => carregar(alvo)} disabled={carregando}>{carregando ? <span className="spin" /> : <RefreshCw size={14} />} Remedir</button>}
       />
 
@@ -131,7 +131,7 @@ export default function Armazenamento() {
             </div>
 
             {d.children.length === 0 && <div className="empty">Sem subpastas aqui.</div>}
-            {d.parcial && <div className="note" style={{ marginTop: 12 }}>Leitura parcial: algumas subpastas exigem permissao de administrador e ficaram de fora da conta.</div>}
+            {d.parcial && <div className="note" style={{ marginTop: 12 }}>Leitura parcial: algumas subpastas exigem permissão de administrador e ficaram de fora da conta.</div>}
           </>
         )}
       </div>

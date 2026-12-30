@@ -4,7 +4,7 @@ import * as THREE from 'three';
 
 /**
  * A maquina no centro, cada processo em orbita, cada porta como um satelite.
- * Verde e local, laranja esta exposta na rede. Arraste para girar.
+ * Verde é local, laranja está exposta na rede. Arraste para girar.
  */
 export default function Portas3D({ processos = [], portas = [], aoSelecionar }) {
   const caixa = useRef(null);
@@ -237,7 +237,7 @@ export default function Portas3D({ processos = [], portas = [], aoSelecionar }) 
         </div>
       )}
       <div className="cena3d-legenda">
-        <span><i style={{ background: '#4ea87a' }} /> so local</span>
+        <span><i style={{ background: '#4ea87a' }} /> só local</span>
         <span><i style={{ background: '#d9a441' }} /> exposta na rede</span>
         <span className="dim">arraste para girar · role para aproximar</span>
       </div>

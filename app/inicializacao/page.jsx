@@ -23,7 +23,7 @@ export default function Inicializacao() {
   return (
     <div className="fade">
       <Cabecalho
-        titulo="Inicializacao"
+        titulo="Inicialização"
         sub="Tudo que o macOS carrega sozinho: agentes, daemons e itens de login. E aqui que programas desinstalados deixam restos rodando em segundo plano."
         acao={<button className="btn" onClick={carregar} disabled={carregando}>{carregando ? <span className="spin" /> : <RefreshCw size={14} />} Reler</button>}
       />
@@ -35,7 +35,7 @@ export default function Inicializacao() {
           <div className="grid g3" style={{ marginBottom: 14 }}>
             <div className="stat"><div className="stat-k">Agentes e daemons</div><div className="stat-v">{d.plists.length}</div><div className="stat-s">{d.naoApple} de terceiros</div></div>
             <div className="stat"><div className="stat-k">Carregados agora</div><div className="stat-v ok">{d.plists.filter((p) => p.carregado).length}</div></div>
-            <div className="stat"><div className="stat-k">Abrem no login</div><div className="stat-v">{d.loginItems.length}</div><div className="stat-s">apps, nao daemons</div></div>
+            <div className="stat"><div className="stat-k">Abrem no login</div><div className="stat-v">{d.loginItems.length}</div><div className="stat-s">apps, não daemons</div></div>
           </div>
 
           {d.loginItems.length > 0 && (
@@ -43,7 +43,7 @@ export default function Inicializacao() {
               <div className="card-h"><span className="card-t"><Rocket size={15} /> Apps que abrem no login</span></div>
               <div className="row">{d.loginItems.map((l) => <span key={l} className="tag accent">{l}</span>)}</div>
               <div className="note" style={{ marginTop: 12 }}>
-                Estes se removem em Ajustes do Sistema, Geral, Itens de Inicializacao. O painel nao mexe neles.
+                Estes se removem em Ajustes do Sistema, Geral, Itens de Inicialização. O painel não mexe neles.
               </div>
             </div>
           )}

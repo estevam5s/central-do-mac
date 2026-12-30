@@ -1,5 +1,10 @@
 'use client';
-import * as si from 'simple-icons';
+// so as marcas usadas: importar o pacote inteiro deixava a tela com 2 MB
+import {
+  siApple, siCss, siDocker, siGithub, siJavascript, siLucide, siNextdotjs, siNodedotjs, siOpenssh, siPwa, siReact, siSimpleicons, siSwift, siThreedotjs, siTraefikproxy, siUbuntu,
+} from 'simple-icons';
+
+const si = { siApple, siCss, siDocker, siGithub, siJavascript, siLucide, siNextdotjs, siNodedotjs, siOpenssh, siPwa, siReact, siSimpleicons, siSwift, siThreedotjs, siTraefikproxy, siUbuntu };
 
 /**
  * Logotipo oficial da tecnologia, vindo do simple-icons: o mesmo SVG que a

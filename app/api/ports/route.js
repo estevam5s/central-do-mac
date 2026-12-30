@@ -4,7 +4,7 @@ import os from 'node:os';
 
 export const dynamic = 'force-dynamic';
 
-/** Portas conhecidas: ajuda a reconhecer o que e o que. */
+/** Portas conhecidas: ajuda a reconhecer o que é o quê. */
 const CONHECIDAS = {
   3000: 'Next.js / React (padrao)', 3001: 'Next.js (alternativa)',
   4177: 'Central do Mac', 5173: 'Vite', 5432: 'PostgreSQL',
@@ -81,7 +81,7 @@ export async function GET() {
     }
   }
 
-  // conexoes estabelecidas por processo, para saber quem esta ativo
+  // conexoes estabelecidas por processo, para saber quem está ativo
   const estab = await run('lsof', ['-nP', '-iTCP', '-sTCP:ESTABLISHED', '-Fpn'], { timeout: 20000 });
   const conexoes = new Map();
   let atualPid = null;

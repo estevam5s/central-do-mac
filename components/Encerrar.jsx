@@ -59,7 +59,7 @@ export default function Encerrar({ pids, aberto, aoFechar, aoConcluir, titulo = 
               {[
                 ['TERM', 'Pedir para sair', 'O processo salva o que precisa e fecha. Sempre comece por aqui.'],
                 ['INT', 'Interromper', 'Como apertar Ctrl+C. Bom para servidor de desenvolvimento.'],
-                ['KILL', 'Forcar', 'Morte imediata, sem chance de salvar nada. So se o TERM falhar.'],
+                ['KILL', 'Forcar', 'Morte imediata, sem chance de salvar nada. Só se o TERM falhar.'],
               ].map(([s, rot]) => (
                 <button key={s} className={`btn sm${sinal === s ? (s === 'KILL' ? ' danger' : ' primary') : ''}`} onClick={() => setSinal(s)}>
                   {rot}
@@ -67,9 +67,9 @@ export default function Encerrar({ pids, aberto, aoFechar, aoConcluir, titulo = 
               ))}
             </div>
             <div className="mini dim" style={{ marginBottom: 14 }}>
-              {sinal === 'TERM' && 'SIGTERM: o processo é avisado e encerra por conta propria.'}
+              {sinal === 'TERM' && 'SIGTERM: o processo é avisado e encerra por conta própria.'}
               {sinal === 'INT' && 'SIGINT: equivale a Ctrl+C no terminal.'}
-              {sinal === 'KILL' && 'SIGKILL: o nucleo mata na hora. Dados nao salvos se perdem.'}
+              {sinal === 'KILL' && 'SIGKILL: o núcleo mata na hora. Dados não salvos se perdem.'}
             </div>
 
             {ocupado && !sim && <div className="empty"><span className="spin" /> <span style={{ marginLeft: 8 }}>Conferindo os processos...</span></div>}
@@ -78,7 +78,7 @@ export default function Encerrar({ pids, aberto, aoFechar, aoConcluir, titulo = 
               <>
                 {avisados.length > 0 && (
                   <div className="note perigo" style={{ marginBottom: 12 }}>
-                    <strong><TriangleAlert size={13} style={{ verticalAlign: -2 }} /> Atencao</strong>
+                    <strong><TriangleAlert size={13} style={{ verticalAlign: -2 }} /> Atenção</strong>
                     <ul style={{ margin: '6px 0 0', paddingLeft: 18 }}>
                       {avisados.map((a) => <li key={a.pid} className="mini">{a.comando}: {a.detalhe}</li>)}
                     </ul>
@@ -93,12 +93,12 @@ export default function Encerrar({ pids, aberto, aoFechar, aoConcluir, titulo = 
                   </div>
                 )}
                 {sumidos.length > 0 && (
-                  <div className="mini dim" style={{ marginBottom: 12 }}>{sumidos.length} processo(s) ja tinham encerrado sozinhos.</div>
+                  <div className="mini dim" style={{ marginBottom: 12 }}>{sumidos.length} processo(s) já tinham encerrado sozinhos.</div>
                 )}
 
                 <div className="scrollbox" style={{ marginBottom: 14 }}>
                   <table>
-                    <thead><tr><th className="num">PID</th><th>Processo</th><th className="num">CPU</th><th className="num">Memoria</th><th className="num">Ativo ha</th></tr></thead>
+                    <thead><tr><th className="num">PID</th><th>Processo</th><th className="num">CPU</th><th className="num">Memória</th><th className="num">Ativo há</th></tr></thead>
                     <tbody>
                       {alvos.map((a) => (
                         <tr key={a.pid}>
@@ -123,7 +123,7 @@ export default function Encerrar({ pids, aberto, aoFechar, aoConcluir, titulo = 
                   </>
                 )}
 
-                <input type="text" placeholder="Motivo (opcional, vai para o historico)"
+                <input type="text" placeholder="Motivo (opcional, vai para o histórico)"
                   value={motivo} onChange={(e) => setMotivo(e.target.value)} style={{ marginBottom: 12 }} />
 
                 <label className="row" style={{ gap: 8, marginBottom: 14, cursor: 'pointer' }}>
@@ -146,7 +146,7 @@ export default function Encerrar({ pids, aberto, aoFechar, aoConcluir, titulo = 
         {res && (
           <>
             <div className="note" style={{ marginBottom: 14 }}>
-              <strong><Check size={13} style={{ verticalAlign: -2 }} className="ok" /> Concluido.</strong>{' '}
+              <strong><Check size={13} style={{ verticalAlign: -2 }} className="ok" /> Concluído.</strong>{' '}
               {res.resultados.filter((r) => r.status === 'encerrado').length} encerrado(s).
             </div>
             <table>

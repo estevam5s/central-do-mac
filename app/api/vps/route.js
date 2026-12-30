@@ -10,7 +10,7 @@ export async function GET(req) {
   if (!cfg) {
     return Response.json({
       pronto: false, motivo: 'sem-config',
-      detalhe: 'Nao achei o dados-vps.md nem o ~/.mac-control/vps.json.',
+      detalhe: 'Não achei o dados-vps.md nem o ~/.mac-control/vps.json.',
     });
   }
 
@@ -39,7 +39,7 @@ export async function GET(req) {
     return Response.json({
       ...base, pronto: false, motivo: r.motivo,
       detalhe: r.motivo === 'chave-nao-autorizada'
-        ? 'A VPS respondeu, mas nao aceita esta chave. Autorize com ssh-copy-id.'
+        ? 'A VPS respondeu, mas não aceita esta chave. Autorize com ssh-copy-id.'
         : r.stderr.slice(0, 200),
     });
   }

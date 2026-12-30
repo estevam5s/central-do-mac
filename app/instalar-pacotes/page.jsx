@@ -35,7 +35,7 @@ export default function InstalarPacotes() {
         const ok = tarefa.estado === 'concluida';
         atualizar(avisoRef.current, {
           tipo: ok ? 'sucesso' : 'erro',
-          titulo: ok ? 'Instalacao concluida' : 'A instalacao falhou',
+          titulo: ok ? 'Instalação concluída' : 'A instalação falhou',
           texto: `${tarefa.rotulo}: ${tarefa.pacotes?.join(', ')}`,
           progresso: undefined, duracao: ok ? 6000 : 12000,
         });
@@ -66,12 +66,12 @@ export default function InstalarPacotes() {
       setTarefa(r.tarefa);
       setSel((s) => ({ ...s, [ger]: [] }));
     } catch (e) {
-      atualizar(avisoRef.current, { tipo: 'erro', titulo: 'Nao consegui iniciar', texto: e.detalhe, progresso: undefined, duracao: 9000 });
+      atualizar(avisoRef.current, { tipo: 'erro', titulo: 'Não consegui iniciar', texto: e.detalhe, progresso: undefined, duracao: 9000 });
       avisoRef.current = null;
     }
   };
 
-  if (!d) return <><Cabecalho titulo="Instalar" sub="Bibliotecas, ferramentas e runtimes." /><Carregando texto="Vendo o que ja esta instalado..." /></>;
+  if (!d) return <><Cabecalho titulo="Instalar" sub="Bibliotecas, ferramentas e runtimes." /><Carregando texto="Vendo o que já está instalado..." /></>;
 
   const totalSel = Object.values(sel).reduce((s, v) => s + v.length, 0);
   const filtro = (i) => !busca || i.nome.toLowerCase().includes(busca.toLowerCase()) || i.desc.toLowerCase().includes(busca.toLowerCase());
@@ -98,12 +98,12 @@ export default function InstalarPacotes() {
               <div className="stat-s">{so.so.appleSilicon ? 'Apple Silicon (arm64)' : 'Intel (x86_64)'}</div>
             </div>
             <div className="stat">
-              <div className="stat-k">Maquina</div>
+              <div className="stat-k">Máquina</div>
               <div className="stat-v" style={{ fontSize: 17 }}>{so.hardware.modelo || '--'}</div>
               <div className="stat-s">{so.hardware.nucleos} · {so.hardware.memoria}</div>
             </div>
             <div className="stat">
-              <div className="stat-k">Espaco livre</div>
+              <div className="stat-k">Espaço livre</div>
               <div className="stat-v">{so.disco.livre}</div>
               <div className="stat-s">de {so.disco.total} · {so.disco.uso} ocupado</div>
             </div>
@@ -126,7 +126,7 @@ export default function InstalarPacotes() {
                   <td className="path">{so.so.kernel}</td>
                 </tr>
                 <tr>
-                  <td className="muted">Atualizacoes do macOS</td>
+                  <td className="muted">Atualizações do macOS</td>
                   <td className="num">
                     {so.so.atualizacoesPendentes.length
                       ? <span className="warn">{so.so.atualizacoesPendentes.length} pendente(s)</span>
@@ -138,12 +138,12 @@ export default function InstalarPacotes() {
             {so.recomendacoes.avisoRosetta && (
               <div className="note" style={{ marginTop: 12 }}>
                 <TriangleAlert size={13} style={{ verticalAlign: -2 }} /> Sem Rosetta 2, apps compilados
-                so para Intel nao abrem. Instale com <code className="inline">softwareupdate --install-rosetta</code>.
+                só para Intel não abrem. Instale com <code className="inline">softwareupdate --install-rosetta</code>.
               </div>
             )}
             {so.so.atualizacoesPendentes.length > 0 && (
               <div className="note perigo" style={{ marginTop: 12 }}>
-                <ArrowUpCircle size={13} style={{ verticalAlign: -2 }} /> <strong>Atualizacoes pendentes:</strong>
+                <ArrowUpCircle size={13} style={{ verticalAlign: -2 }} /> <strong>Atualizações pendentes:</strong>
                 <ul style={{ margin: '6px 0 0', paddingLeft: 18 }}>
                   {so.so.atualizacoesPendentes.map((a) => <li key={a} className="mini">{a}</li>)}
                 </ul>
@@ -158,7 +158,7 @@ export default function InstalarPacotes() {
 
       <div className="card">
         <div className="card-h">
-          <span className="card-t"><Boxes size={15} /> Gerenciadores disponiveis</span>
+          <span className="card-t"><Boxes size={15} /> Gerenciadores disponíveis</span>
           <div style={{ width: 220, maxWidth: '100%' }}>
             <input type="text" placeholder="filtrar pacotes" value={busca} onChange={(e) => setBusca(e.target.value)} />
           </div>
@@ -181,7 +181,7 @@ export default function InstalarPacotes() {
           <div className="card" key={g.grupo}>
             <div className="card-h">
               <span className="card-t"><PackagePlus size={15} /> {g.grupo}</span>
-              <span className="mini dim">{itens.filter((i) => i.instalado).length} de {itens.length} ja instalados</span>
+              <span className="mini dim">{itens.filter((i) => i.instalado).length} de {itens.length} já instalados</span>
             </div>
             <div className="limpeza-grade">
               {itens.map((i) => {
@@ -226,7 +226,7 @@ export default function InstalarPacotes() {
       )}
 
       <div className="card">
-        <div className="card-h"><span className="card-t"><Terminal size={15} /> Instalar algo fora do catalogo</span></div>
+        <div className="card-h"><span className="card-t"><Terminal size={15} /> Instalar algo fora do catálogo</span></div>
         <div className="row" style={{ flexWrap: 'nowrap' }}>
           <select value={gerManual} onChange={(e) => setGerManual(e.target.value)} style={{ width: 170 }}>
             {Object.entries(d.gerenciadores).filter(([, g]) => g.bin).map(([k, g]) => (
@@ -241,8 +241,8 @@ export default function InstalarPacotes() {
           </button>
         </div>
         <div className="mini dim" style={{ marginTop: 10 }}>
-          Nomes passam por validacao: so letras, numeros e <code className="inline">. @ / + - _</code>. Nada de espaco,
-          aspas ou ponto e virgula, entao nao ha como injetar comando.
+          Nomes passam por validação: só letras, números e <code className="inline">. @ / + - _</code>. Nada de espaço,
+          aspas ou ponto e vírgula, então não há como injetar comando.
         </div>
       </div>
     </div>

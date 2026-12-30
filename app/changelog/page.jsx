@@ -18,17 +18,17 @@ export default function Changelog() {
     <div className="fade">
       <Cabecalho
         titulo="Changelog"
-        sub="Todas as versoes deste sistema, com o que entrou, o que quebrou e o que foi corrigido. Os erros estao aqui junto com o resto."
+        sub="Todas as versões deste sistema, com o que entrou, o que quebrou e o que foi corrigido. Os erros estão aqui junto com o resto."
         acao={
           <button className="btn" onClick={() => forcarAtualizacao(setAtualizando)} disabled={atualizando}>
-            {atualizando ? <span className="spin" /> : <RefreshCw size={14} />} Forcar atualizacao
+            {atualizando ? <span className="spin" /> : <RefreshCw size={14} />} Forçar atualização
           </button>
         }
       />
 
       <div className="grid g4" style={{ marginBottom: 14 }}>
         <div className="stat">
-          <div className="stat-k">Versao carregada</div>
+          <div className="stat-k">Versão carregada</div>
           <div className="stat-v">{BUILD.versao}</div>
           <div className="stat-s">build {BUILD.build.split('-')[1]}</div>
         </div>
@@ -42,12 +42,12 @@ export default function Changelog() {
         <div className="stat">
           <div className="stat-k">Commit</div>
           <div className="stat-v" style={{ fontSize: 17, fontFamily: 'var(--mono)' }}>{BUILD.commit || '--'}</div>
-          <div className="stat-s">{VERSOES.length} versoes no historico</div>
+          <div className="stat-s">{VERSOES.length} versões no histórico</div>
         </div>
         <div className="stat">
-          <div className="stat-k">Mudancas</div>
+          <div className="stat-k">Mudanças</div>
           <div className="stat-v">{total}</div>
-          <div className="stat-s">{contagem.correcao || 0} correcoes · {contagem.seguranca || 0} de seguranca</div>
+          <div className="stat-s">{contagem.correcao || 0} correções · {contagem.seguranca || 0} de segurança</div>
         </div>
       </div>
 
@@ -89,9 +89,9 @@ export default function Changelog() {
                           {new Date(v.data + 'T12:00:00').toLocaleDateString('pt-BR', { day: '2-digit', month: 'long', year: 'numeric' })}
                         </span>
                       </span>
-                      {atual && <span className="tag accent">voce esta aqui</span>}
+                      {atual && <span className="tag accent">você está aqui</span>}
                     </span>
-                    <span className="mini dim">{mudancas.length} mudanca(s)</span>
+                    <span className="mini dim">{mudancas.length} mudança(s)</span>
                   </div>
                   <div className="mini muted" style={{ marginBottom: 12, fontWeight: 500 }}>{v.titulo}</div>
 

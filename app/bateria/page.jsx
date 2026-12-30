@@ -25,7 +25,7 @@ export default function Bateria() {
   };
   useEffect(() => { carregar(); const t = setInterval(carregar, 60000); return () => clearInterval(t); }, []);
 
-  if (!d) return <><Cabecalho titulo="Bateria e desempenho" sub="Saude real da bateria e o que esta segurando a maquina." /><Carregando texto="Lendo o controlador da bateria..." /></>;
+  if (!d) return <><Cabecalho titulo="Bateria e desempenho" sub="Saúde real da bateria e o que está segurando a máquina." /><Carregando texto="Lendo o controlador da bateria..." /></>;
 
   const b = d.bateria;
   const s = d.sistema;
@@ -36,7 +36,7 @@ export default function Bateria() {
     <div className="fade">
       <Cabecalho
         titulo="Bateria e desempenho"
-        sub="Ciclos, capacidade real contra a de fabrica, e dicas geradas a partir do estado atual da sua maquina, nao de uma lista pronta."
+        sub="Ciclos, capacidade real contra a de fábrica, e dicas geradas a partir do estado atual da sua máquina, não de uma lista pronta."
         acao={<button className="btn" onClick={carregar} disabled={carregando}>{carregando ? <span className="spin" /> : <RefreshCw size={14} />} Reler</button>}
       />
 
@@ -54,7 +54,7 @@ export default function Bateria() {
 
         <div className="stat">
           <div className="spread" style={{ alignItems: 'flex-start' }}>
-            <div><div className="stat-k">Saude</div><div className="stat-v" style={{ color: b.saude >= 90 ? 'var(--ok)' : b.saude >= 80 ? 'var(--warn)' : 'var(--danger)' }}>{b.saude}%</div></div>
+            <div><div className="stat-k">Saúde</div><div className="stat-v" style={{ color: b.saude >= 90 ? 'var(--ok)' : b.saude >= 80 ? 'var(--warn)' : 'var(--danger)' }}>{b.saude}%</div></div>
             <Gauge size={15} style={{ color: 'var(--dim)', marginTop: 2 }} />
           </div>
           <div className="stat-s">{b.capacidadeAtual} de {b.capacidadeProjeto} mAh</div>
@@ -66,7 +66,7 @@ export default function Bateria() {
             <div><div className="stat-k">Ciclos</div><div className="stat-v">{b.ciclos}</div></div>
             <Activity size={15} style={{ color: 'var(--dim)', marginTop: 2 }} />
           </div>
-          <div className="stat-s">{b.ciclosRestantes} ate os 1000 de projeto</div>
+          <div className="stat-s">{b.ciclosRestantes} até os 1000 de projeto</div>
           <div style={{ marginTop: 10 }}><Bar frac={vida} cor={vida > 0.8 ? 'var(--danger)' : vida > 0.6 ? 'var(--warn)' : 'var(--accent)'} /></div>
         </div>
 
@@ -75,7 +75,7 @@ export default function Bateria() {
             <div><div className="stat-k">Temperatura</div><div className="stat-v">{b.temperatura?.toFixed(1)}°</div></div>
             <Thermometer size={15} style={{ color: 'var(--dim)', marginTop: 2 }} />
           </div>
-          <div className="stat-s">{b.temperatura > 35 ? 'quente, acelera o desgaste' : 'faixa saudavel'}</div>
+          <div className="stat-s">{b.temperatura > 35 ? 'quente, acelera o desgaste' : 'faixa saudável'}</div>
           <div style={{ marginTop: 10 }}><Bar frac={Math.min(1, (b.temperatura || 0) / 45)} cor={b.temperatura > 35 ? 'var(--warn)' : 'var(--ok)'} /></div>
         </div>
       </div>
@@ -84,7 +84,7 @@ export default function Bateria() {
       <div className="card">
         <div className="card-h">
           <span className="card-t"><Lightbulb size={15} /> O que melhoraria agora</span>
-          <span className="mini dim">{d.dicas.filter((x) => x.peso !== 'bom').length} pontos de atencao</span>
+          <span className="mini dim">{d.dicas.filter((x) => x.peso !== 'bom').length} pontos de atenção</span>
         </div>
         <div className="grid" style={{ gap: 10 }}>
           {d.dicas.map((x, i) => {
@@ -117,7 +117,7 @@ export default function Bateria() {
           <div className="card-h"><span className="card-t"><Zap size={15} /> Detalhes do controlador</span></div>
           <table>
             <tbody>
-              <tr><td className="muted">Condicao (macOS)</td><td className="num">{b.condicao || '--'}</td></tr>
+              <tr><td className="muted">Condição (macOS)</td><td className="num">{b.condicao || '--'}</td></tr>
               <tr><td className="muted">Capacidade de projeto</td><td className="num">{b.capacidadeProjeto} mAh</td></tr>
               <tr><td className="muted">Capacidade nominal</td><td className="num">{b.capacidadeNominal} mAh</td></tr>
               <tr><td className="muted">Capacidade medida</td><td className="num">{b.capacidadeAtual} mAh</td></tr>
@@ -134,12 +134,12 @@ export default function Bateria() {
           <table>
             <tbody>
               <tr>
-                <td className="muted">Pressao de memoria</td>
+                <td className="muted">Pressão de memória</td>
                 <td className="num" style={{ color: s.pressaoMemoria > 0.25 ? 'var(--danger)' : s.pressaoMemoria > 0.1 ? 'var(--warn)' : 'var(--ok)' }}>
                   {(s.pressaoMemoria * 100).toFixed(0)}%
                 </td>
               </tr>
-              <tr><td className="muted">Memoria comprimida</td><td className="num">{bytes(s.memoriaComprimida)}</td></tr>
+              <tr><td className="muted">Memória comprimida</td><td className="num">{bytes(s.memoriaComprimida)}</td></tr>
               <tr><td className="muted">Swap em disco</td><td className="num">{bytes(s.swapUsado)}</td></tr>
               <tr>
                 <td className="muted">Disco em uso</td>
@@ -147,15 +147,15 @@ export default function Bateria() {
                   {(s.discoUso * 100).toFixed(0)}%
                 </td>
               </tr>
-              <tr><td className="muted">Limite termico da CPU</td><td className="num">{s.termico ? `${s.termico}%` : 'sem limite'}</td></tr>
+              <tr><td className="muted">Limite térmico da CPU</td><td className="num">{s.termico ? `${s.termico}%` : 'sem limite'}</td></tr>
               <tr><td className="muted">Programas no login</td><td className="num">{s.loginItems}</td></tr>
-              <tr><td className="muted">Ligado ha</td><td className="num">{Math.floor(s.uptimeSeg / 86400)}d {Math.floor((s.uptimeSeg % 86400) / 3600)}h</td></tr>
+              <tr><td className="muted">Ligado há</td><td className="num">{Math.floor(s.uptimeSeg / 86400)}d {Math.floor((s.uptimeSeg % 86400) / 3600)}h</td></tr>
             </tbody>
           </table>
           <div className="row" style={{ marginTop: 12 }}>
             <Link className="btn sm" href="/processos">Processos <ChevronRight size={12} /></Link>
             <Link className="btn sm" href="/limpeza">Limpeza <ChevronRight size={12} /></Link>
-            <Link className="btn sm" href="/inicializacao">Inicializacao <ChevronRight size={12} /></Link>
+            <Link className="btn sm" href="/inicializacao">Inicialização <ChevronRight size={12} /></Link>
           </div>
         </div>
       </div>
@@ -164,9 +164,9 @@ export default function Bateria() {
         <div className="card-h"><span className="card-t"><Lightbulb size={15} /> Como a bateria envelhece</span></div>
         <div className="grid g3">
           {[
-            ['Ciclos, nao dias', 'Um ciclo e 100% de carga consumida, somando parciais. Dois dias usando 50% contam como um ciclo. MacBooks recentes sao projetados para 1000 ciclos mantendo 80%.'],
-            ['Calor e o vilao', 'Acima de 35 graus a degradacao quimica acelera. Base de cama ou sofa bloqueia a dissipacao. Jogos e compilacoes longas esquentam mais que qualquer coisa.'],
-            ['Extremos desgastam', 'Ficar em 100% na tomada o dia inteiro, ou descarregar ate 0 com frequencia, castiga mais que uso normal. O carregamento otimizado do macOS existe para isso.'],
+            ['Ciclos, não dias', 'Um ciclo e 100% de carga consumida, somando parciais. Dois dias usando 50% contam como um ciclo. MacBooks recentes são projetados para 1000 ciclos mantendo 80%.'],
+            ['Calor e o vilão', 'Acima de 35 graus a degradação química acelera. Base de cama ou sofa bloqueia a dissipação. Jogos e compilações longas esquentam mais que qualquer coisa.'],
+            ['Extremos desgastam', 'Ficar em 100% na tomada o dia inteiro, ou descarregar até 0 com frequência, castiga mais que uso normal. O carregamento otimizado do macOS existe para isso.'],
           ].map(([t, x]) => (
             <div key={t} style={{ border: '1px solid var(--line)', borderRadius: 8, padding: '12px 14px', background: 'var(--panel-2)' }}>
               <div className="name" style={{ marginBottom: 4 }}>{t}</div>

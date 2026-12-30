@@ -50,10 +50,10 @@ export default function Backup() {
         const ok = tarefa.estado === 'concluida';
         atualizar(avisoRef.current, {
           tipo: ok ? 'sucesso' : 'erro',
-          titulo: ok ? (tarefa.dryRun ? 'Simulacao concluida' : 'Backup enviado') : 'O envio falhou',
+          titulo: ok ? (tarefa.dryRun ? 'Simulação concluída' : 'Backup enviado') : 'O envio falhou',
           texto: ok
             ? `${tarefa.tamanhoRemoto ? bytes(tarefa.tamanhoRemoto) : ''} em ${tarefa.destino.split('/').pop()}`
-            : `codigo ${tarefa.codigo}`,
+            : `código ${tarefa.codigo}`,
           detalhe: tarefa.destino, progresso: undefined, duracao: ok ? 9000 : 14000,
         });
         avisoRef.current = null;
@@ -100,8 +100,8 @@ export default function Backup() {
       });
       setTarefa(r.tarefa);
     } catch (e) {
-      if (avisoRef.current) { atualizar(avisoRef.current, { tipo: 'erro', titulo: 'Nao consegui iniciar', texto: e.detalhe, progresso: undefined, duracao: 12000 }); avisoRef.current = null; }
-      else avisar({ tipo: 'erro', titulo: 'Nao consegui iniciar', texto: e.detalhe });
+      if (avisoRef.current) { atualizar(avisoRef.current, { tipo: 'erro', titulo: 'Não consegui iniciar', texto: e.detalhe, progresso: undefined, duracao: 12000 }); avisoRef.current = null; }
+      else avisar({ tipo: 'erro', titulo: 'Não consegui iniciar', texto: e.detalhe });
     }
     setEnviando(false);
   };
@@ -134,7 +134,7 @@ export default function Backup() {
               <div className="stat-s">livres de {est.remoto.disco ? bytes(est.remoto.disco.total) : '--'}</div>
             </div>
             <div className="stat">
-              <div className="stat-k">Backups la</div>
+              <div className="stat-k">Backups lá</div>
               <div className="stat-v">{est.backups?.length || 0}</div>
               <div className="stat-s">{est.remoto.rsync ? 'rsync presente' : 'rsync ausente na VPS'}</div>
             </div>
@@ -185,8 +185,8 @@ export default function Backup() {
 
             <div className="row" style={{ marginBottom: 12 }}>
               <div style={{ flex: 1, minWidth: 180 }}>
-                <label className="mini dim">Rotulo da pasta (opcional)</label>
-                <input type="text" value={rotulo} onChange={(e) => setRotulo(e.target.value)} placeholder="ex: antes-da-formatacao" style={{ marginTop: 5 }} />
+                <label className="mini dim">Rótulo da pasta (opcional)</label>
+                <input type="text" value={rotulo} onChange={(e) => setRotulo(e.target.value)} placeholder="ex: antes-da-formatação" style={{ marginTop: 5 }} />
               </div>
             </div>
             <div className="row" style={{ marginBottom: 14 }}>
@@ -202,7 +202,7 @@ export default function Backup() {
 
             <div className="note" style={{ marginBottom: 14 }}>
               Vai criar <code className="inline">/backups/{est.maquina}/{'<data-hora>'}{rotulo ? `_${rotulo}` : ''}</code> na VPS.
-              Nada e apagado la nem aqui: o rsync so copia.
+              Nada e apagado lá nem aqui: o rsync só copia.
             </div>
 
             <div className="row">
@@ -217,7 +217,7 @@ export default function Backup() {
 
           {est.backups?.length > 0 && (
             <div className="card">
-              <div className="card-h"><span className="card-t"><Clock size={15} /> Backups ja na VPS</span></div>
+              <div className="card-h"><span className="card-t"><Clock size={15} /> Backups já na VPS</span></div>
               <div className="tw">
                 <table>
                   <thead><tr><th>Pasta</th><th className="num">Tamanho</th><th className="num">Quando</th></tr></thead>
@@ -247,7 +247,7 @@ export default function Backup() {
 function Bloqueio({ est, aoTentar }) {
   if (!est) return null;
   if (est.motivo === 'sem-config') {
-    return <div className="note perigo"><strong>VPS nao configurada.</strong> {est.detalhe}</div>;
+    return <div className="note perigo"><strong>VPS não configurada.</strong> {est.detalhe}</div>;
   }
   if (est.motivo === 'sem-chave') {
     return <div className="note perigo"><strong>Chave SSH ausente.</strong> Rode <code className="inline">ssh-keygen -t ed25519 -f ~/.ssh/mac-control-vps -N ""</code></div>;
@@ -258,21 +258,21 @@ function Bloqueio({ est, aoTentar }) {
       <div className="card-h"><span className="card-t"><KeyRound size={15} /> Falta autorizar esta chave na VPS</span></div>
       <div className="note perigo" style={{ marginBottom: 12 }}>
         <TriangleAlert size={13} style={{ verticalAlign: -2 }} /> <strong>
-          {est.motivo === 'chave-nao-autorizada' ? 'A VPS respondeu, mas recusou a chave.' : `Nao alcancei ${est.vps.host}.`}
+          {est.motivo === 'chave-nao-autorizada' ? 'A VPS respondeu, mas recusou a chave.' : `Não alcancei ${est.vps.host}.`}
         </strong>
         <div className="mini" style={{ marginTop: 6 }}>{est.detalhe}</div>
       </div>
       <p className="mini muted" style={{ marginTop: 0 }}>
-        Rode no seu terminal e digite a senha de root quando ele pedir. E a unica vez: depois disso o
-        painel usa so a chave, e a senha nunca passa por aqui.
+        Rode no seu terminal e digite a senha de root quando ele pedir. E a única vez: depois disso o
+        painel usa só a chave, e a senha nunca passa por aqui.
       </p>
       <div className="spread" style={{ marginBottom: 8 }}>
-        <span className="mini dim">uma vez so</span>
+        <span className="mini dim">uma vez só</span>
         <Copiar texto={cmd} />
       </div>
       <pre className="code">{cmd}</pre>
       <div className="row" style={{ marginTop: 12 }}>
-        <button className="btn primary" onClick={aoTentar}><RefreshCw size={14} /> Ja autorizei, testar</button>
+        <button className="btn primary" onClick={aoTentar}><RefreshCw size={14} /> Já autorizei, testar</button>
       </div>
       {est.chave?.publica && (
         <>
@@ -291,7 +291,7 @@ function Andamento({ t, aoFechar }) {
     <div className="card" style={{ borderColor: cor + '55' }}>
       <div className="card-h">
         <span className="card-t">
-          <Upload size={15} /> {t.dryRun ? 'Simulacao' : 'Enviando'} · {t.estado}
+          <Upload size={15} /> {t.dryRun ? 'Simulação' : 'Enviando'} · {t.estado}
         </span>
         {fim && <button className="btn sm" onClick={aoFechar}>Fechar</button>}
       </div>

@@ -37,7 +37,7 @@ export default function Agente() {
   const carregar = useCallback(() => {
     setCarregando(true);
     return api('/api/agent').then(aplicar)
-      .catch((e) => avisar({ tipo: 'erro', titulo: 'Nao consegui ler o agente', texto: e.detalhe }))
+      .catch((e) => avisar({ tipo: 'erro', titulo: 'Não consegui ler o agente', texto: e.detalhe }))
       .finally(() => setCarregando(false));
   }, [avisar]);
   useEffect(() => { carregar(); }, [carregar]);
@@ -80,7 +80,7 @@ export default function Agente() {
         texto: `${corpo.regras.filter((r) => r.ligada).length} regras ligadas · a cada ${corpo.intervaloMin} min${auto ? ` · ${auto} agem sozinhas` : ''}`,
       });
       await carregar();
-    } catch (e) { avisar({ tipo: 'erro', titulo: 'Nao consegui salvar', texto: e.detalhe }); }
+    } catch (e) { avisar({ tipo: 'erro', titulo: 'Não consegui salvar', texto: e.detalhe }); }
   };
 
   const alternar = () => {
@@ -114,7 +114,7 @@ export default function Agente() {
         detalhe: evento.liberado ? `${bytes(evento.liberado)} liberados` : undefined, duracao: 8000,
       });
       await carregar();
-    } catch (e) { avisar({ tipo: 'erro', titulo: 'Nao consegui executar', texto: e.detalhe }); }
+    } catch (e) { avisar({ tipo: 'erro', titulo: 'Não consegui executar', texto: e.detalhe }); }
     finally { setExecutando(null); }
   };
 
@@ -126,7 +126,7 @@ export default function Agente() {
     setSujo(true);
   };
 
-  if (!d) return <><Cabecalho titulo="Agente" sub="Vigia a maquina por voce." /><Carregando texto="Lendo os sinais..." /></>;
+  if (!d) return <><Cabecalho titulo="Agente" sub="Vigia a máquina por você." /><Carregando texto="Lendo os sinais..." /></>;
 
   const s = d.sinais;
   const disparadas = regras.filter((r) => r.disparou);
@@ -138,7 +138,7 @@ export default function Agente() {
     <div className="fade">
       <Cabecalho
         titulo="Agente"
-        sub="Regras do tipo quando X, faca Y. Roda no servidor do painel, com ou sem esta aba aberta. Acao que apaga algo so acontece sozinha na regra em que voce marcar isso."
+        sub="Regras do tipo quando X, faça Y. Roda no servidor do painel, com ou sem esta aba aberta. Ação que apaga algo só acontece sozinha na regra em que você marcar isso."
         acao={
           <div className="row">
             <button className="btn" onClick={rodarAgora} disabled={rodando}>
@@ -161,24 +161,24 @@ export default function Agente() {
             {ativo ? 'Vigiando' : 'Parado'}
           </div>
           <div className="stat-s">
-            {ativo ? `proxima ${relativo(d.proximaChecagem)}` : 'ligue para comecar'}
-            {' · '}ultima {relativo(d.ultimaChecagem)}
+            {ativo ? `próxima ${relativo(d.proximaChecagem)}` : 'ligue para comecar'}
+            {' · '}última {relativo(d.ultimaChecagem)}
           </div>
         </div>
         <div className="stat">
           <div className="stat-k">Regras ligadas</div>
           <div className="stat-v">{regras.filter((r) => r.ligada).length}<span className="dim" style={{ fontSize: 14 }}> / {regras.length}</span></div>
-          <div className="stat-s">{automaticas.length ? `${automaticas.length} agem sozinhas` : 'todas so avisam'}</div>
+          <div className="stat-s">{automaticas.length ? `${automaticas.length} agem sozinhas` : 'todas só avisam'}</div>
         </div>
         <div className="stat">
           <div className="stat-k">Disparando agora</div>
           <div className="stat-v" style={{ color: disparadas.length ? 'var(--warn)' : 'var(--ok)' }}>{disparadas.length}</div>
-          <div className="stat-s">{disparadas.length ? 'precisam de atencao' : 'tudo dentro do esperado'}</div>
+          <div className="stat-s">{disparadas.length ? 'precisam de atenção' : 'tudo dentro do esperado'}</div>
         </div>
         <div className="stat">
-          <div className="stat-k">Ultimos 7 dias</div>
+          <div className="stat-k">Últimos 7 dias</div>
           <div className="stat-v">{semana.length}<span className="dim" style={{ fontSize: 14 }}> disparos</span></div>
-          <div className="stat-s">{liberadoSemana ? `${bytes(liberadoSemana)} liberados pelo agente` : `${semana.filter((e) => e.executada).length} acoes executadas`}</div>
+          <div className="stat-s">{liberadoSemana ? `${bytes(liberadoSemana)} liberados pelo agente` : `${semana.filter((e) => e.executada).length} ações executadas`}</div>
         </div>
       </div>
 
@@ -198,16 +198,16 @@ export default function Agente() {
           <label className="row" style={{ gap: 8, cursor: 'pointer' }}>
             <input type="checkbox" checked={notificar} onChange={(e) => { setNotificar(e.target.checked); setSujo(true); }} />
             {notificar ? <Bell size={13} /> : <BellOff size={13} className="dim" />}
-            <span className="mini">Notificacao do macOS quando disparar</span>
+            <span className="mini">Notificação do macOS quando disparar</span>
           </label>
           <button className="btn sm ghost" onClick={() => api('/api/agent', { method: 'POST', body: JSON.stringify({ acao: 'testarNotificacao' }) })}>
-            Testar notificacao
+            Testar notificação
           </button>
         </div>
         <div className="mini dim" style={{ marginTop: 10, lineHeight: 1.6 }}>
-          O vigia sobe junto com o servidor e confere a cada minuto se ja passou o intervalo. Ele para quando o servidor para
-          (<code>./parar.sh</code>). Cada regra espera um tempo entre disparos para nao repetir o mesmo aviso.
-          {!d.vigia.rodando && ' O vigia nao esta rodando: reinicie o servidor para ele subir.'}
+          O vigia sobe junto com o servidor e confere a cada minuto se já passou o intervalo. Ele para quando o servidor para
+          (<code>./parar.sh</code>). Cada regra espera um tempo entre disparos para não repetir o mesmo aviso.
+          {!d.vigia.rodando && ' O vigia não está rodando: reinicie o servidor para ele subir.'}
         </div>
       </div>
 
@@ -222,8 +222,8 @@ export default function Agente() {
                   <div className="name">{r.nome}</div>
                   <div className="mini dim">{r.descricao} · agora: <strong>{r.valorTxt}</strong></div>
                   <div className="mini" style={{ color: 'var(--accent)', marginTop: 2 }}>
-                    {r.acaoRotulo}{r.destrutiva && (r.executar ? ' · executa sozinha' : ' · so avisa')}
-                    {r.emEspera && <span className="dim"> · proximo disparo {relativo(r.emEspera)}</span>}
+                    {r.acaoRotulo}{r.destrutiva && (r.executar ? ' · executa sozinha' : ' · só avisa')}
+                    {r.emEspera && <span className="dim"> · próximo disparo {relativo(r.emEspera)}</span>}
                   </div>
                 </div>
               </div>
@@ -271,7 +271,7 @@ export default function Agente() {
                     {r.disparou && <span className="tag medio">disparando</span>}
                     {!r.disparou && r.ligada && !r.semDado && <span className="tag baixo"><CircleCheck size={10} /> ok</span>}
                     {r.ligada && r.semDado && <span className="tag">sem dado</span>}
-                    {r.ligada && destrutiva && r.executar && <span className="tag alto">automatica</span>}
+                    {r.ligada && destrutiva && r.executar && <span className="tag alto">automática</span>}
                     <button className="icone-btn" title="Remover regra" onClick={() => { setRegras((rs) => rs.filter((_, j) => j !== i)); setSujo(true); }}>
                       <Trash2 size={13} />
                     </button>
@@ -288,11 +288,11 @@ export default function Agente() {
                   <span className="mini dim">{d.catalogo.condicoes[r.condicao]?.unidade}</span>
                 </div>
                 <div className="regra-linha" style={{ marginTop: 8 }}>
-                  <span className="mini dim">entao</span>
+                  <span className="mini dim">então</span>
                   <select value={r.acao} onChange={(e) => mudar(i, 'acao', e.target.value)}>
                     {Object.entries(d.catalogo.acoes).map(([k, a]) => <option key={k} value={k}>{a.rotulo}</option>)}
                   </select>
-                  <span className="mini dim">repetir no maximo a cada</span>
+                  <span className="mini dim">repetir no máximo a cada</span>
                   <select value={r.esperaHoras} onChange={(e) => mudar(i, 'esperaHoras', Number(e.target.value))} style={{ minWidth: 90 }}>
                     {ESPERAS.map((h) => <option key={h} value={h}>{rotuloEspera(h)}</option>)}
                   </select>
@@ -302,26 +302,26 @@ export default function Agente() {
                   <label className="row" style={{ gap: 8, marginTop: 10, cursor: 'pointer', flexWrap: 'nowrap' }}>
                     <input type="checkbox" checked={r.executar} onChange={(e) => mudar(i, 'executar', e.target.checked)} />
                     <span className="mini" style={{ color: r.executar ? 'var(--warn)' : 'var(--dim)' }}>
-                      Executar sozinho, sem me perguntar. Sem isto marcado, o agente so avisa.
+                      Executar sozinho, sem me perguntar. Sem isto marcado, o agente só avisa.
                     </span>
                   </label>
                 )}
 
                 <div className="mini dim" style={{ marginTop: 8 }}>
                   agora: <strong>{r.valorTxt ?? formatarValor(r.condicao, r.valor)}</strong>
-                  {r.ultimoDisparo && <> · ultimo disparo {relativo(r.ultimoDisparo)}</>}
-                  {r.emEspera && <> · <Hourglass size={10} style={{ verticalAlign: -1 }} /> pausada ate {tempo(r.emEspera)}</>}
+                  {r.ultimoDisparo && <> · último disparo {relativo(r.ultimoDisparo)}</>}
+                  {r.emEspera && <> · <Hourglass size={10} style={{ verticalAlign: -1 }} /> pausada até {tempo(r.emEspera)}</>}
                 </div>
               </div>
             );
           })}
         </div>
-        {sujo && <div className="mini" style={{ marginTop: 12, color: 'var(--warn)' }}>Ha mudancas nao salvas.</div>}
+        {sujo && <div className="mini" style={{ marginTop: 12, color: 'var(--warn)' }}>Ha mudanças não salvas.</div>}
       </div>
 
       <div className="card">
         <div className="card-h">
-          <span className="card-t"><History size={15} /> Historico do agente</span>
+          <span className="card-t"><History size={15} /> Histórico do agente</span>
           {d.historico.length > 0 && (
             <button className="btn sm ghost" onClick={async () => {
               await api('/api/agent', { method: 'POST', body: JSON.stringify({ acao: 'limparHistorico' }) });
@@ -373,7 +373,7 @@ export default function Agente() {
           <Sinal k="Dias sem backup na VPS" v={s.diasSemBackup > 900 ? 'nunca' : s.diasSemBackup} />
         </div>
         <div className="mini dim" style={{ marginTop: 12 }}>
-          <Cpu size={11} style={{ verticalAlign: -1 }} /> Configuracao em <code>{d.arquivo}</code>. Cada disparo e execucao tambem vai para o <Link href="/historico" style={{ color: 'var(--accent)' }}>Historico</Link> geral.
+          <Cpu size={11} style={{ verticalAlign: -1 }} /> Configuração em <code>{d.arquivo}</code>. Cada disparo e execução também vai para o <Link href="/historico" style={{ color: 'var(--accent)' }}>Histórico</Link> geral.
         </div>
       </div>
     </div>

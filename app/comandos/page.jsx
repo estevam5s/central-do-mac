@@ -21,19 +21,19 @@ export default function Comandos() {
     setSaida(r); setRodando('');
   };
 
-  if (!d) return <><Cabecalho titulo="Comandos" sub="Tudo que o painel executa por baixo." /><Carregando texto="Carregando catalogo..." /></>;
+  if (!d) return <><Cabecalho titulo="Comandos" sub="Tudo que o painel executa por baixo." /><Carregando texto="Carregando catálogo..." /></>;
 
   return (
     <div className="fade">
       <Cabecalho
         titulo="Comandos"
-        sub="Nenhuma acao do painel e magica: cada botao vira um destes comandos. Aqui estao todos, com o que fazem e o risco de cada um."
+        sub="Nenhuma ação do painel e mágica: cada botão vira um destes comandos. Aqui estão todos, com o que fazem e o risco de cada um."
       />
 
       <div className="card">
         <div className="card-h"><span className="card-t"><Play size={15} /> Console de leitura</span></div>
         <p className="mini muted" style={{ marginTop: 0 }}>
-          Apenas comandos que leem o sistema. Nao ha campo de texto livre de proposito: so esta lista roda, sem shell no meio, entao nao ha como injetar nada.
+          Apenas comandos que leem o sistema. Não há campo de texto livre de propósito: só esta lista roda, sem shell no meio, então não há como injetar nada.
         </p>
         <div className="row" style={{ margin: '12px 0' }}>
           {d.seguros.map((k) => (
@@ -46,7 +46,7 @@ export default function Comandos() {
           <div className="fade">
             <div className="spread" style={{ marginBottom: 6 }}>
               <code className="inline">$ {saida.cmd}</code>
-              <span className="row"><span className="mini dim">{saida.ms} ms</span><Copiar texto={saida.saida} rotulo="Copiar saida" /></span>
+              <span className="row"><span className="mini dim">{saida.ms} ms</span><Copiar texto={saida.saida} rotulo="Copiar saída" /></span>
             </div>
             <pre className="code" style={{ maxHeight: 420 }}>{saida.saida}</pre>
           </div>
@@ -56,11 +56,11 @@ export default function Comandos() {
       {fer && (
         <div className="card">
           <div className="card-h">
-            <span className="card-t"><Wrench size={15} /> Gerenciadores instalados nesta maquina</span>
+            <span className="card-t"><Wrench size={15} /> Gerenciadores instalados nesta máquina</span>
             <span className="mini dim">{fer.instaladas} de {fer.ferramentas.length} detectados</span>
           </div>
           <p className="mini muted" style={{ marginTop: 0 }}>
-            Detectado agora, procurando o binario nos caminhos reais. Cada um traz os comandos de listar,
+            Detectado agora, procurando o binário nos caminhos reais. Cada um traz os comandos de listar,
             limpar, remover e atualizar.
           </p>
           <div className="tw">
@@ -85,7 +85,7 @@ export default function Comandos() {
           </div>
           {fer.ferramentas.some((f) => !f.instalado) && (
             <div className="mini dim" style={{ marginTop: 12 }}>
-              Nao encontrados: {fer.ferramentas.filter((f) => !f.instalado).map((f) => f.nome).join(', ')}.
+              Não encontrados: {fer.ferramentas.filter((f) => !f.instalado).map((f) => f.nome).join(', ')}.
             </div>
           )}
         </div>
@@ -115,8 +115,8 @@ export default function Comandos() {
       <div className="card">
         <div className="card-h"><span className="card-t"><ShieldCheck size={15} /> Legenda</span></div>
         <div className="row" style={{ gap: 18 }}>
-          <span><span className="tag leitura">leitura</span> <span className="mini muted">so observa, nao altera nada</span></span>
-          <span><span className="tag escrita">escrita</span> <span className="mini muted">move arquivos, reversivel</span></span>
+          <span><span className="tag leitura">leitura</span> <span className="mini muted">só observa, não altera nada</span></span>
+          <span><span className="tag escrita">escrita</span> <span className="mini muted">move arquivos, reversível</span></span>
           <span><span className="tag destrutivo">destrutivo</span> <span className="mini muted">remove dados sem volta</span></span>
         </div>
       </div>

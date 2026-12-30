@@ -269,21 +269,21 @@ export async function GET(req) {
 /** Guarda o script e o inventario na VPS, junto dos backups. */
 export async function POST(req) {
   let body;
-  try { body = await req.json(); } catch { return Response.json({ ok: false, erro: 'JSON invalido.' }, { status: 400 }); }
+  try { body = await req.json(); } catch { return Response.json({ ok: false, erro: 'JSON inválido.' }, { status: 400 }); }
   const { script, inventario, maquina } = body;
   if (typeof script !== 'string' || script.length < 20) {
     return Response.json({ ok: false, erro: 'Script vazio.' }, { status: 400 });
   }
 
   const cfg = await config();
-  if (!cfg) return Response.json({ ok: false, erro: 'VPS nao configurada.' }, { status: 400 });
+  if (!cfg) return Response.json({ ok: false, erro: 'VPS não configurada.' }, { status: 400 });
 
   const nome = os.hostname().replace(/\.local$/, '');
   const carimbo = new Date().toISOString().replace(/[:.]/g, '-').slice(0, 19);
   const pasta = `/backups/${nome}/posinstall-${carimbo}`;
 
   const mk = await remoto(cfg, `mkdir -p '${pasta}' && echo ok`, 30000);
-  if (!mk.ok) return Response.json({ ok: false, erro: `Nao consegui criar ${pasta}: ${mk.motivo}` }, { status: 502 });
+  if (!mk.ok) return Response.json({ ok: false, erro: `Não consegui criar ${pasta}: ${mk.motivo}` }, { status: 502 });
 
   // envia por stdin do ssh: nada toca o disco local
   const enviar = async (conteudo, arquivo) => {

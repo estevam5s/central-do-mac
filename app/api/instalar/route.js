@@ -8,7 +8,7 @@ export const dynamic = 'force-dynamic';
 const HOME = os.homedir();
 
 /**
- * Catalogo do que da para instalar. Cada gerenciador declara como instalar,
+ * Catalogo do que dá para instalar. Cada gerenciador declara como instalar,
  * e o nome do pacote vai como ARGUMENTO, nunca concatenado num shell.
  */
 export const GERENCIADORES = {
@@ -24,26 +24,26 @@ export const GERENCIADORES = {
 /** Sugestoes por assunto, com o que cada coisa faz. */
 export const CATALOGO = [
   { grupo: 'Essenciais de linha de comando', itens: [
-    { nome: 'git', ger: 'brew', desc: 'Controle de versao.' },
+    { nome: 'git', ger: 'brew', desc: 'Controle de versão.' },
     { nome: 'gh', ger: 'brew', desc: 'CLI do GitHub: PRs, issues, releases.' },
     { nome: 'jq', ger: 'brew', desc: 'Processa JSON no terminal.' },
-    { nome: 'ripgrep', ger: 'brew', desc: 'Busca em arquivos, muito mais rapida que grep.' },
+    { nome: 'ripgrep', ger: 'brew', desc: 'Busca em arquivos, muito mais rápida que grep.' },
     { nome: 'fd', ger: 'brew', desc: 'Alternativa ao find, com sintaxe humana.' },
-    { nome: 'bat', ger: 'brew', desc: 'cat com cores e numeracao.' },
-    { nome: 'eza', ger: 'brew', desc: 'ls moderno, com icones e git.' },
+    { nome: 'bat', ger: 'brew', desc: 'cat com cores e numeração.' },
+    { nome: 'eza', ger: 'brew', desc: 'ls moderno, com ícones e git.' },
     { nome: 'fzf', ger: 'brew', desc: 'Busca interativa em qualquer lista.' },
-    { nome: 'tree', ger: 'brew', desc: 'Mostra a arvore de pastas.' },
+    { nome: 'tree', ger: 'brew', desc: 'Mostra a árvore de pastas.' },
     { nome: 'wget', ger: 'brew', desc: 'Baixa arquivos por HTTP.' },
     { nome: 'htop', ger: 'brew', desc: 'Monitor de processos no terminal.' },
     { nome: 'tmux', ger: 'brew', desc: 'Multiplexador de terminal.' },
   ]},
   { grupo: 'Runtimes e gerenciadores', itens: [
-    { nome: 'node', ger: 'brew', desc: 'Node.js. Se voce usa nvm, prefira o nvm.' },
-    { nome: 'pnpm', ger: 'brew', desc: 'Gerenciador de pacotes rapido e economico em disco.' },
+    { nome: 'node', ger: 'brew', desc: 'Node.js. Se você usa nvm, prefira o nvm.' },
+    { nome: 'pnpm', ger: 'brew', desc: 'Gerenciador de pacotes rápido e econômico em disco.' },
     { nome: 'bun', ger: 'brew', desc: 'Runtime e gerenciador tudo em um.' },
-    { nome: 'deno', ger: 'brew', desc: 'Runtime JS/TS seguro por padrao.' },
+    { nome: 'deno', ger: 'brew', desc: 'Runtime JS/TS seguro por padrão.' },
     { nome: 'python@3.13', ger: 'brew', desc: 'Python recente.' },
-    { nome: 'uv', ger: 'brew', desc: 'Gerenciador Python muito rapido.' },
+    { nome: 'uv', ger: 'brew', desc: 'Gerenciador Python muito rápido.' },
     { nome: 'go', ger: 'brew', desc: 'Linguagem Go.' },
     { nome: 'rust', ger: 'brew', desc: 'Toolchain Rust.' },
   ]},
@@ -52,33 +52,33 @@ export const CATALOGO = [
     { nome: 'colima', ger: 'brew', desc: 'Containers sem o Docker Desktop, mais leve.' },
     { nome: 'lazydocker', ger: 'brew', desc: 'Interface de terminal para o Docker.' },
     { nome: 'postgresql@16', ger: 'brew', desc: 'Banco PostgreSQL.' },
-    { nome: 'redis', ger: 'brew', desc: 'Cache e fila em memoria.' },
-    { nome: 'sqlite', ger: 'brew', desc: 'Banco em arquivo unico.' },
+    { nome: 'redis', ger: 'brew', desc: 'Cache e fila em memória.' },
+    { nome: 'sqlite', ger: 'brew', desc: 'Banco em arquivo único.' },
   ]},
   { grupo: 'Bibliotecas Node globais', itens: [
     { nome: 'vercel', ger: 'npm', desc: 'CLI da Vercel: deploy e logs.' },
-    { nome: 'pm2', ger: 'npm', desc: 'Mantem processos Node rodando.' },
-    { nome: 'serve', ger: 'npm', desc: 'Servidor estatico numa linha.' },
+    { nome: 'pm2', ger: 'npm', desc: 'Mantém processos Node rodando.' },
+    { nome: 'serve', ger: 'npm', desc: 'Servidor estático numa linha.' },
     { nome: 'typescript', ger: 'npm', desc: 'Compilador TypeScript.' },
-    { nome: 'eslint', ger: 'npm', desc: 'Analise estatica de JS/TS.' },
-    { nome: 'prettier', ger: 'npm', desc: 'Formatador de codigo.' },
+    { nome: 'eslint', ger: 'npm', desc: 'Análise estática de JS/TS.' },
+    { nome: 'prettier', ger: 'npm', desc: 'Formatador de código.' },
     { nome: 'nodemon', ger: 'npm', desc: 'Reinicia o app ao salvar.' },
-    { nome: 'npm-check-updates', ger: 'npm', desc: 'Atualiza as versoes do package.json.' },
+    { nome: 'npm-check-updates', ger: 'npm', desc: 'Atualiza as versões do package.json.' },
   ]},
   { grupo: 'Python', itens: [
     { nome: 'requests', ger: 'pip', desc: 'Cliente HTTP.' },
-    { nome: 'rich', ger: 'pip', desc: 'Saida bonita no terminal.' },
+    { nome: 'rich', ger: 'pip', desc: 'Saída bonita no terminal.' },
     { nome: 'httpie', ger: 'pip', desc: 'curl com cara de gente.' },
-    { nome: 'ruff', ger: 'pip', desc: 'Linter e formatador rapidissimo.' },
+    { nome: 'ruff', ger: 'pip', desc: 'Linter e formatador rapidíssimo.' },
     { nome: 'ipython', ger: 'pip', desc: 'Shell Python melhorado.' },
   ]},
-  { grupo: 'Rede e diagnostico', itens: [
-    { nome: 'nmap', ger: 'brew', desc: 'Varredura de portas e servicos.' },
+  { grupo: 'Rede e diagnóstico', itens: [
+    { nome: 'nmap', ger: 'brew', desc: 'Varredura de portas e serviços.' },
     { nome: 'mtr', ger: 'brew', desc: 'traceroute e ping juntos.' },
     { nome: 'dog', ger: 'brew', desc: 'dig moderno para DNS.' },
     { nome: 'speedtest-cli', ger: 'brew', desc: 'Mede a velocidade da internet.' },
     { nome: 'ncdu', ger: 'brew', desc: 'Analisador de disco no terminal.' },
-    { nome: 'duti', ger: 'brew', desc: 'Define o app padrao de cada tipo de arquivo.' },
+    { nome: 'duti', ger: 'brew', desc: 'Define o app padrão de cada tipo de arquivo.' },
   ]},
 ];
 
@@ -86,7 +86,7 @@ export async function GET(req) {
   const id = new URL(req.url).searchParams.get('id');
   if (id) {
     const t = await ler(id);
-    return t ? Response.json(t) : Response.json({ error: 'Tarefa nao encontrada.' }, { status: 404 });
+    return t ? Response.json(t) : Response.json({ error: 'Tarefa não encontrada.' }, { status: 404 });
   }
 
   const caminhos = ['/opt/homebrew/bin', '/usr/local/bin', '/usr/bin', `${HOME}/.local/bin`, `${HOME}/.cargo/bin`, '/opt/anaconda3/bin'];
@@ -101,7 +101,7 @@ export async function GET(req) {
   const disp = {};
   for (const [k, g] of Object.entries(GERENCIADORES)) disp[k] = { rotulo: g.rotulo, bin: await achar(g.bin) };
 
-  // o que ja esta instalado, para nao oferecer de novo
+  // o que ja está instalado, para nao oferecer de novo
   const brew = await run(disp.brew?.bin || 'brew', ['list', '--formula', '-1'], { timeout: 45000 });
   const casks = await run(disp.brew?.bin || 'brew', ['list', '--cask', '-1'], { timeout: 45000 });
   const instalados = new Set([
@@ -121,7 +121,7 @@ export async function GET(req) {
 
 export async function POST(req) {
   let body;
-  try { body = await req.json(); } catch { return Response.json({ error: 'JSON invalido.' }, { status: 400 }); }
+  try { body = await req.json(); } catch { return Response.json({ error: 'JSON inválido.' }, { status: 400 }); }
   const { gerenciador, pacotes = [] } = body;
 
   const g = GERENCIADORES[gerenciador];
@@ -133,7 +133,7 @@ export async function POST(req) {
   const limpos = [];
   for (const p of pacotes) {
     if (typeof p !== 'string' || !/^[@a-zA-Z0-9][\w.@/+-]{0,80}$/.test(p)) {
-      return Response.json({ error: `Nome de pacote invalido: ${p}` }, { status: 400 });
+      return Response.json({ error: `Nome de pacote inválido: ${p}` }, { status: 400 });
     }
     limpos.push(p);
   }
@@ -147,7 +147,7 @@ export async function POST(req) {
     const nvm = await run('sh', ['-c', `ls -d ${HOME}/.nvm/versions/node/*/bin/${g.bin} 2>/dev/null | tail -1`], { timeout: 4000 });
     bin = nvm.stdout.trim() || null;
   }
-  if (!bin) return Response.json({ error: `${g.rotulo} nao esta instalado nesta maquina.` }, { status: 400 });
+  if (!bin) return Response.json({ error: `${g.rotulo} não está instalado nesta máquina.` }, { status: 400 });
 
   const args = g.args(limpos);
   const tarefa = await criar('instalacao', {

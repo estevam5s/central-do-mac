@@ -32,7 +32,7 @@ export async function GET(req) {
   const bruto = new URL(req.url).searchParams.get('app');
   const chk = assertReadable(bruto || '');
   if (!chk.ok || !chk.path.endsWith('.app')) {
-    return new Response('caminho invalido', { status: 400 });
+    return new Response('caminho inválido', { status: 400 });
   }
 
   const chave = crypto.createHash('sha1').update(chk.path).digest('hex').slice(0, 16);
@@ -52,7 +52,7 @@ export async function GET(req) {
   try { await fs.access(destino); return await enviar(); } catch { /* gera */ }
 
   const icns = await acharIcns(chk.path);
-  if (!icns) return new Response('sem icone', { status: 404 });
+  if (!icns) return new Response('sem ícone', { status: 404 });
 
   await fs.mkdir(CACHE, { recursive: true });
   const conv = await run('sips', ['-s', 'format', 'png', '-z', '128', '128', icns, '--out', destino], { timeout: 15000 });

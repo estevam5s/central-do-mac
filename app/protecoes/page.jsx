@@ -5,18 +5,18 @@ import { api } from '@/lib/cliente';
 import { Cabecalho, Carregando } from '@/components/ui';
 
 const REGRAS = [
-  ['Duas etapas sempre', 'Toda exclusao roda primeiro em modo simulacao. O botao de executar so aparece depois que voce ve a lista completa e o tamanho de cada item.'],
-  ['Lixeira por padrao', 'O modo padrao move para ~/.Trash, restauravel pelo Finder. Apagar em definitivo exige trocar o modo e marcar a caixa de confirmacao.'],
-  ['Lista de bloqueio', 'Diretorios raiz, /System, /usr, sua pasta pessoal e as pastas-mae da Library sao recusados pelo servidor, mesmo que a interface peca.'],
-  ['Profundidade minima', 'Caminhos com menos de tres niveis sao recusados, para nao existir a possibilidade de apagar uma raiz inteira por engano.'],
+  ['Duas etapas sempre', 'Toda exclusão roda primeiro em modo simulação. O botão de executar só aparece depois que você vê a lista completa e o tamanho de cada item.'],
+  ['Lixeira por padrão', 'O modo padrão move para ~/.Trash, restaurável pelo Finder. Apagar em definitivo exige trocar o modo e marcar a caixa de confirmação.'],
+  ['Lista de bloqueio', 'Diretórios raiz, /System, /usr, sua pasta pessoal e as pastas-mãe da Library são recusados pelo servidor, mesmo que a interface peça.'],
+  ['Profundidade minima', 'Caminhos com menos de três níveis são recusados, para não existir a possibilidade de apagar uma raiz inteira por engano.'],
   ['Ferramentas globais blindadas', 'Qualquer caminho com lib/node_modules e recusado. E ali que vivem o npm, o pnpm e as CLIs globais: apagar essa pasta quebra o ambiente Node inteiro, e nenhuma varredura do painel lista esses caminhos.'],
-  ['Aviso de dado unico', 'Caminhos com .git, .env, credenciais ou chaves recebem etiqueta de alerta na simulacao, porque nao sao regeneraveis.'],
-  ['Sem shell', 'Os comandos rodam via execFile com argumentos separados. Nao ha interpolacao de string, entao nao existe injecao de comando por nome de arquivo.'],
-  ['Somente local', 'Um middleware recusa qualquer requisicao cujo host nao seja 127.0.0.1. O servidor tambem so escuta no loopback.'],
-  ['Tunel com portao', 'O acesso pela VPS chega por um tunel SSH que o proprio Mac abre, com usuario restrito a encaminhar uma unica porta. No Mac, o tunel desemboca num portao que confere o token em tempo constante antes de repassar ao agente, e recusa a rota que revela o token.'],
-  ['Relay sem memoria', 'A VPS nao guarda token nem dado do Mac. Ela repassa a chamada, descarta cookies e cabecalhos de identificacao, e bloqueia por 15 minutos o IP que errar o token 20 vezes.'],
-  ['Processos essenciais intocaveis', 'WindowServer, launchd, loginwindow e os outros daemons que sustentam a sessao sao recusados. Finder, Dock e terminais avisam antes. O painel nunca usa sudo, entao processos de root falham sozinhos.'],
-  ['Registro imutavel', 'Cada acao vira uma linha em ~/.mac-control/audit.jsonl, incluindo o que foi bloqueado. A interface so le esse arquivo, nunca escreve por cima.'],
+  ['Aviso de dado único', 'Caminhos com .git, .env, credenciais ou chaves recebem etiqueta de alerta na simulação, porque não são regeneráveis.'],
+  ['Sem shell', 'Os comandos rodam via execFile com argumentos separados. Não há interpolação de string, então não existe injeção de comando por nome de arquivo.'],
+  ['Somente local', 'Um middleware recusa qualquer requisição cujo host não seja 127.0.0.1. O servidor também só escuta no loopback.'],
+  ['Túnel com portão', 'O acesso pela VPS chega por um túnel SSH que o próprio Mac abre, com usuário restrito a encaminhar uma única porta. No Mac, o túnel desemboca num portão que confere o token em tempo constante antes de repassar ao agente, e recusa a rota que revela o token.'],
+  ['Relay sem memória', 'A VPS não guarda token nem dado do Mac. Ela repassa a chamada, descarta cookies e cabeçalhos de identificação, e bloqueia por 15 minutos o IP que errar o token 20 vezes.'],
+  ['Processos essenciais intocáveis', 'WindowServer, launchd, loginwindow e os outros daemons que sustentam a sessão são recusados. Finder, Dock e terminais avisam antes. O painel nunca usa sudo, então processos de root falham sozinhos.'],
+  ['Registro imutável', 'Cada ação vira uma linha em ~/.mac-control/audit.jsonl, incluindo o que foi bloqueado. A interface só lê esse arquivo, nunca escreve por cima.'],
 ];
 
 export default function Protecoes() {
@@ -34,8 +34,8 @@ export default function Protecoes() {
   return (
     <div className="fade">
       <Cabecalho
-        titulo="Protecoes"
-        sub="O que o painel se recusa a fazer, e por que. Estas regras vivem no servidor, nao na interface: burlar a tela nao burla a regra."
+        titulo="Proteções"
+        sub="O que o painel se recusa a fazer, e por que. Estas regras vivem no servidor, não na interface: burlar a tela não burla a regra."
       />
 
       <div className="card">
@@ -64,20 +64,20 @@ export default function Protecoes() {
           </div>
 
           <div className="card">
-            <div className="card-h"><span className="card-t"><Network size={15} /> Areas intocaveis (nada la dentro sai)</span></div>
+            <div className="card-h"><span className="card-t"><Network size={15} /> Áreas intocáveis (nada lá dentro sai)</span></div>
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(230px, 1fr))', gap: 6 }}>
               {d.protegidos.prefix.map((p) => <code key={p} className="inline" style={{ wordBreak: 'break-all' }}>{p}</code>)}
             </div>
             {d.protegidos.padroes?.length > 0 && (
               <div style={{ marginTop: 12 }}>
-                <div className="mini dim" style={{ marginBottom: 6 }}>Padroes recusados em qualquer lugar do disco:</div>
+                <div className="mini dim" style={{ marginBottom: 6 }}>Padrões recusados em qualquer lugar do disco:</div>
                 {d.protegidos.padroes.map((p) => <code key={p} className="inline" style={{ wordBreak: 'break-all' }}>{p}</code>)}
               </div>
             )}
           </div>
 
           <div className="card">
-            <div className="card-h"><span className="card-t"><TriangleAlert size={15} /> Palavras que disparam alerta de dado unico</span></div>
+            <div className="card-h"><span className="card-t"><TriangleAlert size={15} /> Palavras que disparam alerta de dado único</span></div>
             <div className="row">
               {d.protegidos.sensitive.map((p) => <span key={p} className="tag medio">{p}</span>)}
             </div>
@@ -98,14 +98,14 @@ export default function Protecoes() {
           )}
 
           <div className="card">
-            <div className="card-h"><span className="card-t"><ListChecks size={15} /> O que o painel nao faz de proposito</span></div>
+            <div className="card-h"><span className="card-t"><ListChecks size={15} /> O que o painel não faz de propósito</span></div>
             <ul className="mini muted" style={{ margin: 0, paddingLeft: 18, lineHeight: 1.9 }}>
-              <li>Nao usa <code className="inline">sudo</code>. Nada que exija administrador roda por aqui.</li>
-              <li>Nao aceita comando digitado livremente, so a lista fixa de leitura.</li>
-              <li>Nao desliga nem reinicia o Mac.</li>
-              <li>Encerra processos so com confirmacao, e nunca os que sustentam a sessao.</li>
-              <li>Nao toca em <code className="inline">/System</code>, chaveiro, SSH ou GPG.</li>
-              <li>Nao envia nada para fora da maquina: sem telemetria, sem rede externa.</li>
+              <li>Não usa <code className="inline">sudo</code>. Nada que exija administrador roda por aqui.</li>
+              <li>Não aceita comando digitado livremente, só a lista fixa de leitura.</li>
+              <li>Não desliga nem reinicia o Mac.</li>
+              <li>Encerra processos só com confirmação, e nunca os que sustentam a sessão.</li>
+              <li>Não toca em <code className="inline">/System</code>, chaveiro, SSH ou GPG.</li>
+              <li>Não envia nada para fora da máquina: sem telemetria, sem rede externa.</li>
             </ul>
           </div>
         </>

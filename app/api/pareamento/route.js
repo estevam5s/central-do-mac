@@ -13,7 +13,7 @@ export async function GET(req) {
   const host = (req.headers.get('host') || '').split(':')[0];
   const local = ['127.0.0.1', 'localhost', '::1'].includes(host);
   if (!local || (origem && !/^https?:\/\/(127\.0\.0\.1|localhost|\[::1\])(:|$)/.test(origem))) {
-    return Response.json({ error: 'Esta rota so responde na propria maquina.' }, { status: 403 });
+    return Response.json({ error: 'Esta rota só responde na própria máquina.' }, { status: 403 });
   }
 
   const porta = Number((req.headers.get('host') || '').split(':')[1]) || 4177;

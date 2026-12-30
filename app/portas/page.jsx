@@ -42,7 +42,7 @@ export default function Portas() {
     <div className="fade">
       <Cabecalho
         titulo="Portas"
-        sub="Quem escuta em qual porta, com quanto consome, quantas conexoes tem abertas e se esta visivel para a rede."
+        sub="Quem escuta em qual porta, com quanto consome, quantas conexões tem abertas e se está visível para a rede."
         acao={
           <div className="row">
             <button className={`btn sm${auto ? ' primary' : ''}`} onClick={() => setAuto((v) => !v)}>
@@ -62,30 +62,30 @@ export default function Portas() {
           <div className="grid g4" style={{ marginBottom: 14 }}>
             <div className="stat"><div className="stat-k">Portas em escuta</div><div className="stat-v">{d.total}</div><div className="stat-s">{d.tcp} TCP · {d.udp} UDP</div></div>
             <div className="stat">
-              <div className="stat-k">So no seu Mac</div><div className="stat-v ok">{d.locais}</div>
-              <div className="stat-s">inacessiveis pela rede</div>
+              <div className="stat-k">Só no seu Mac</div><div className="stat-v ok">{d.locais}</div>
+              <div className="stat-s">inacessíveis pela rede</div>
               <div style={{ marginTop: 8 }}><Bar frac={d.total ? d.locais / d.total : 0} cor="var(--ok)" /></div>
             </div>
             <div className="stat">
-              <div className="stat-k">Visiveis na rede</div>
+              <div className="stat-k">Visíveis na rede</div>
               <div className="stat-v" style={{ color: d.expostas ? 'var(--warn)' : 'var(--ok)' }}>{d.expostas}</div>
-              <div className="stat-s">outros aparelhos do Wi-Fi alcancam</div>
+              <div className="stat-s">outros aparelhos do Wi-Fi alcançam</div>
               <div style={{ marginTop: 8 }}><Bar frac={d.total ? d.expostas / d.total : 0} cor="var(--warn)" /></div>
             </div>
-            <div className="stat"><div className="stat-k">Conexoes ativas</div><div className="stat-v">{d.conexoesTotais}</div><div className="stat-s">estabelecidas agora</div></div>
+            <div className="stat"><div className="stat-k">Conexões ativas</div><div className="stat-v">{d.conexoesTotais}</div><div className="stat-s">estabelecidas agora</div></div>
           </div>
 
           <div className="card">
             <div className="card-h">
               <span className="card-t"><Network size={15} /> Mapa da rede local</span>
-              <span className="mini dim">{d.host} no centro · {d.processos.length} processos em orbita</span>
+              <span className="mini dim">{d.host} no centro · {d.processos.length} processos em órbita</span>
             </div>
             <Portas3D processos={d.processos} portas={d.portas} aoSelecionar={setFoco} />
             {foco && (
               <div className="note" style={{ marginTop: 12 }}>
                 {foco.tipo === 'porta'
                   ? <><strong>Porta {foco.porta}</strong> pertence a <strong>{foco.dados.comando}</strong> (pid {foco.dados.pids.join(', ')}).</>
-                  : <><strong>{foco.dados.comando}</strong> escuta em {foco.dados.portas.join(', ')} · {bytes(foco.dados.rss)} de memoria · {foco.dados.conexoes} conexao(oes) ativa(s).</>}
+                  : <><strong>{foco.dados.comando}</strong> escuta em {foco.dados.portas.join(', ')} · {bytes(foco.dados.rss)} de memória · {foco.dados.conexoes} conexão(oes) ativa(s).</>}
               </div>
             )}
           </div>
@@ -118,7 +118,7 @@ export default function Portas() {
             </div>
 
             <div className="card">
-              <div className="card-h"><span className="card-t"><Activity size={15} /> Memoria de quem escuta</span></div>
+              <div className="card-h"><span className="card-t"><Activity size={15} /> Memória de quem escuta</span></div>
               {[...d.processos].sort((a, b) => b.rss - a.rss).map((p) => {
                 const max = Math.max(...d.processos.map((x) => x.rss || 1));
                 return (
@@ -134,7 +134,7 @@ export default function Portas() {
                           <i style={{ width: `${(p.rss / max) * 100}%`, transition: 'width .5s ease' }} />
                         </div>
                         <div className="mini dim" style={{ marginTop: 4 }}>
-                          {p.cpu?.toFixed(1)}% CPU · {p.conexoes} conexao(oes)
+                          {p.cpu?.toFixed(1)}% CPU · {p.conexoes} conexão(oes)
                         </div>
                       </div>
                     </div>
@@ -169,8 +169,8 @@ export default function Portas() {
                 <thead>
                   <tr>
                     <th style={{ width: 30 }} /><th className="num">Porta</th><th>Processo</th>
-                    <th>Alcance</th><th className="num">Memoria</th><th className="num">CPU</th>
-                    <th className="num">Conexoes</th><th className="num">Ativo ha</th><th />
+                    <th>Alcance</th><th className="num">Memória</th><th className="num">CPU</th>
+                    <th className="num">Conexões</th><th className="num">Ativo há</th><th />
                   </tr>
                 </thead>
                 <tbody>
@@ -191,7 +191,7 @@ export default function Portas() {
                           </div>
                         </div>
                       </td>
-                      <td>{p.local ? <span className="tag baixo"><Lock size={10} /> so local</span> : <span className="tag medio"><Globe size={10} /> exposta</span>}</td>
+                      <td>{p.local ? <span className="tag baixo"><Lock size={10} /> só local</span> : <span className="tag medio"><Globe size={10} /> exposta</span>}</td>
                       <td className="num">{p.rss ? bytes(p.rss) : '--'}</td>
                       <td className="num">{p.cpu !== undefined ? `${p.cpu.toFixed(1)}%` : '--'}</td>
                       <td className="num">{p.conexoesAtivas || 0}</td>

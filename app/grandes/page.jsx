@@ -41,7 +41,7 @@ export default function Grandes() {
     <div className="fade">
       <Cabecalho
         titulo="Maiores arquivos"
-        sub="Caca aos arquivos individuais que mais pesam, inclusive os ocultos que o Finder esconde. Escolha a raiz e o tamanho minimo."
+        sub="Caça aos arquivos individuais que mais pesam, inclusive os ocultos que o Finder esconde. Escolha a raiz e o tamanho mínimo."
       />
 
       <div className="card">

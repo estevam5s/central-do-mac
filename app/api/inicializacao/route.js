@@ -7,7 +7,7 @@ export const dynamic = 'force-dynamic';
 const HOME = homedir();
 
 const PASTAS = [
-  { dir: `${HOME}/Library/LaunchAgents`, escopo: 'seu usuario', pode: true },
+  { dir: `${HOME}/Library/LaunchAgents`, escopo: 'seu usuário', pode: true },
   { dir: '/Library/LaunchAgents', escopo: 'todos os usuarios', pode: false },
   { dir: '/Library/LaunchDaemons', escopo: 'sistema (root)', pode: false },
 ];

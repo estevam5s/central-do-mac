@@ -6,7 +6,7 @@ export const dynamic = 'force-dynamic';
 
 export async function POST(req) {
   let body;
-  try { body = await req.json(); } catch { return Response.json({ error: 'JSON invalido.' }, { status: 400 }); }
+  try { body = await req.json(); } catch { return Response.json({ error: 'JSON inválido.' }, { status: 400 }); }
 
   const entrada = SAFE_COMMANDS[body?.chave];
   if (!entrada) {

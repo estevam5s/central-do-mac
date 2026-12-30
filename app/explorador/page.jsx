@@ -33,7 +33,7 @@ export default function Explorador() {
     <div className="fade">
       <Cabecalho
         titulo="Explorador"
-        sub="Navegue pelo disco, marque o que nao serve mais e remova. Toda exclusao passa por uma simulacao antes."
+        sub="Navegue pelo disco, marque o que não serve mais e remova. Toda exclusão passa por uma simulação antes."
         acao={<button className="btn" onClick={() => carregar(alvo)} disabled={carregando}>{carregando ? <span className="spin" /> : <RefreshCw size={14} />} Recarregar</button>}
       />
 
@@ -45,7 +45,7 @@ export default function Explorador() {
             </button>
           ))}
           <button className={`btn sm ghost`} onClick={() => setOcultos((v) => !v)}>
-            {ocultos ? <Eye size={13} /> : <EyeOff size={13} />} {ocultos ? 'Ocultos visiveis' : 'Ocultos escondidos'}
+            {ocultos ? <Eye size={13} /> : <EyeOff size={13} />} {ocultos ? 'Ocultos visíveis' : 'Ocultos escondidos'}
           </button>
         </div>
 
@@ -76,7 +76,7 @@ export default function Explorador() {
               <div className="spread" style={{ background: 'var(--panel-2)', border: '1px solid var(--line)', borderRadius: 8, padding: '9px 12px', marginBottom: 12 }}>
                 <span className="mini"><strong>{sel.length}</strong> selecionado(s)</span>
                 <div className="row">
-                  <button className="btn sm ghost" onClick={() => setSel([])}>Limpar selecao</button>
+                  <button className="btn sm ghost" onClick={() => setSel([])}>Limpar seleção</button>
                   <button className="btn sm danger" onClick={() => setDialogo(true)}><Trash2 size={13} /> Remover</button>
                 </div>
               </div>

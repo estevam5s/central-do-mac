@@ -35,7 +35,7 @@ export default function Programas() {
     <div className="fade">
       <Cabecalho
         titulo="Programas"
-        sub="Cada app instalado, o tamanho real e os arquivos que ele espalhou pela Library. Desinstalar aqui remove o app e os residuos juntos."
+        sub="Cada app instalado, o tamanho real e os arquivos que ele espalhou pela Library. Desinstalar aqui remove o app e os resíduos juntos."
         acao={<button className="btn" onClick={carregar} disabled={carregando}>{carregando ? <span className="spin" /> : <RefreshCw size={14} />} Reler</button>}
       />
 
@@ -45,7 +45,7 @@ export default function Programas() {
         <>
           <div className="grid g3" style={{ marginBottom: 14 }}>
             <div className="stat"><div className="stat-k">Aplicativos</div><div className="stat-v">{d.apps.length}</div></div>
-            <div className="stat"><div className="stat-k">Espaco total</div><div className="stat-v">{bytes(d.total)}</div></div>
+            <div className="stat"><div className="stat-k">Espaço total</div><div className="stat-v">{bytes(d.total)}</div></div>
             <div className="stat"><div className="stat-k">Maior</div><div className="stat-v" style={{ fontSize: 18 }}>{d.apps[0]?.nome}</div><div className="stat-s">{bytes(d.apps[0]?.size)}</div></div>
           </div>
 
@@ -59,7 +59,7 @@ export default function Programas() {
 
             <div className="tw">
               <table>
-                <thead><tr><th>Aplicativo</th><th>Bundle</th><th className="num">Versao</th><th className="num">Tamanho</th><th className="num">Instalado</th><th /></tr></thead>
+                <thead><tr><th>Aplicativo</th><th>Bundle</th><th className="num">Versão</th><th className="num">Tamanho</th><th className="num">Instalado</th><th /></tr></thead>
                 <tbody>
                   {apps.map((a) => (
                     <Fragment key={a.path}>
@@ -88,18 +88,18 @@ export default function Programas() {
                       {aberto === a.path && (
                         <tr>
                           <td colSpan={6} style={{ background: 'var(--panel-2)', padding: 16 }}>
-                            {buscandoRestos && <Carregando texto="Procurando residuos na Library..." />}
+                            {buscandoRestos && <Carregando texto="Procurando resíduos na Library..." />}
                             {restos && (
                               <div className="fade">
                                 {a.sistema && (
                                   <div className="note perigo" style={{ marginBottom: 12 }}>
-                                    <strong><TriangleAlert size={13} style={{ verticalAlign: -2 }} /> App do sistema.</strong> Remover pode quebrar funcoes do macOS.
+                                    <strong><TriangleAlert size={13} style={{ verticalAlign: -2 }} /> App do sistema.</strong> Remover pode quebrar funções do macOS.
                                   </div>
                                 )}
                                 <div className="spread" style={{ marginBottom: 12 }}>
                                   <div className="row" style={{ gap: 24 }}>
                                     <div><div className="stat-k">App</div><div className="name">{bytes(restos.app.size)}</div></div>
-                                    <div><div className="stat-k">Residuos</div><div className="name">{bytes(restos.totalRestos)}</div></div>
+                                    <div><div className="stat-k">Resíduos</div><div className="name">{bytes(restos.totalRestos)}</div></div>
                                     <div><div className="stat-k">Total a liberar</div><div className="name" style={{ color: 'var(--accent)' }}>{bytes(restos.app.size + restos.totalRestos)}</div></div>
                                   </div>
                                   <button className="btn danger sm" disabled={sel.length === 0} onClick={() => setDialogo(true)}>
@@ -134,11 +134,11 @@ export default function Programas() {
                                   </tbody>
                                 </table>
 
-                                {restos.restos.length === 0 && <div className="empty">Nenhum residuo encontrado na Library.</div>}
+                                {restos.restos.length === 0 && <div className="empty">Nenhum resíduo encontrado na Library.</div>}
 
                                 {restos.servicos.length > 0 && (
                                   <div className="note" style={{ marginTop: 12 }}>
-                                    <strong>Servicos em segundo plano ligados a este app:</strong>
+                                    <strong>Serviços em segundo plano ligados a este app:</strong>
                                     <div className="path" style={{ marginTop: 4 }}>{restos.servicos.join(', ')}</div>
                                     <div className="mini dim" style={{ marginTop: 4 }}>Descarregue antes com <code className="inline">launchctl bootout gui/$(id -u)/&lt;label&gt;</code></div>
                                   </div>
@@ -163,9 +163,9 @@ export default function Programas() {
           <div className="card">
             <div className="card-h"><span className="card-t"><Boxes size={15} /> Pacotes de linha de comando</span></div>
             <p className="mini muted" style={{ marginTop: 0 }}>
-              Formulas do Homebrew e pacotes globais do npm nao aparecem em /Applications. Liste e remova pelo terminal:
+              Fórmulas do Homebrew e pacotes globais do npm não aparecem em /Applications. Liste e remova pelo terminal:
             </p>
-            <pre className="code">{`brew list --versions          # o que esta instalado
+            <pre className="code">{`brew list --versions          # o que está instalado
 brew uninstall --zap <nome>   # remove tambem os arquivos de config
 brew autoremove && brew cleanup --prune=all
 

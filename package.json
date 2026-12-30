@@ -1,6 +1,6 @@
 {
   "name": "mac-control",
-  "version": "4.0.0",
+  "version": "5.0.0",
   "private": true,
   "description": "Central de controle do macOS: agente local + interface na VPS (mac.estevamsouza.com.br) ligada por tunel SSH",
   "scripts": {

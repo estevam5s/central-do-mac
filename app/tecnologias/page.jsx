@@ -10,33 +10,33 @@ import Logo, { corDe } from '@/components/Logo';
 /** Cada peca, com o icone da marca e o motivo de estar aqui. */
 const PILHA = [
   { grupo: 'Interface', itens: [
-    { icone: 'Nextdotjs', nome: 'Next.js', papel: 'App Router', porque: 'Rotas por pasta, Server Components e API no mesmo projeto. Um so build serve o agente local e a casca hospedada.' },
-    { icone: 'React', nome: 'React', papel: 'Componentes', porque: 'Estado da interface e hooks. Toda pagina e um Client Component, porque os dados vem do agente em tempo real.' },
-    { icone: 'Css', nome: 'CSS', papel: 'Estilo proprio', porque: 'Sem framework: variaveis CSS, grid e flex escritos a mao. Tema grafite e cobre, responsivo ate 375px.' },
-    { icone: 'Threedotjs', nome: 'Three.js', papel: 'Mapa 3D das portas', porque: 'A cena de processos em orbita na rota Portas. WebGL puro, com limpeza de geometria e material ao desmontar.' },
-    { icone: 'Lucide', nome: 'Lucide', papel: 'Icones da interface', porque: 'Tracado consistente e leve, importado por icone.' },
-    { icone: 'Simpleicons', nome: 'Simple Icons', papel: 'Logotipos das marcas', porque: 'Os SVGs oficiais desta pagina. Nada vem da internet.' },
+    { icone: 'Nextdotjs', nome: 'Next.js', papel: 'App Router', porque: 'Rotas por pasta, Server Components e API no mesmo projeto. Um só build serve o agente local e a casca hospedada.' },
+    { icone: 'React', nome: 'React', papel: 'Componentes', porque: 'Estado da interface e hooks. Toda página é um Client Component, porque os dados vêm do agente em tempo real.' },
+    { icone: 'Css', nome: 'CSS', papel: 'Estilo próprio', porque: 'Sem framework: variáveis CSS, grid e flex escritos à mão. Tema grafite e cobre, responsivo até 375px.' },
+    { icone: 'Threedotjs', nome: 'Three.js', papel: 'Mapa 3D das portas', porque: 'A cena de processos em órbita na rota Portas. WebGL puro, com limpeza de geometria e material ao desmontar.' },
+    { icone: 'Lucide', nome: 'Lucide', papel: 'Ícones da interface', porque: 'Traçado consistente e leve, importado por ícone.' },
+    { icone: 'Simpleicons', nome: 'Simple Icons', papel: 'Logotipos das marcas', porque: 'Os SVGs oficiais desta página. Nada vem da internet.' },
   ]},
-  { grupo: 'Execucao', itens: [
-    { icone: 'Nodedotjs', nome: 'Node.js', papel: 'Agente local', porque: 'Le a maquina de verdade chamando as ferramentas do macOS por execFile, sem shell no meio.' },
-    { icone: 'Javascript', nome: 'JavaScript', papel: 'Linguagem', porque: 'Sem etapa de compilacao de tipos. O verificador de imports cobre a classe de erro que TypeScript pegaria aqui.' },
-    { icone: 'Swift', nome: 'Swift', papel: 'App da barra de menus', porque: 'AppKit nativo com NSStatusItem. Anel animado a 30 fps, sem Electron e sem dependencia.' },
+  { grupo: 'Execução', itens: [
+    { icone: 'Nodedotjs', nome: 'Node.js', papel: 'Agente local', porque: 'Lê a máquina de verdade chamando as ferramentas do macOS por execFile, sem shell no meio.' },
+    { icone: 'Javascript', nome: 'JavaScript', papel: 'Linguagem', porque: 'Sem etapa de compilação de tipos. O verificador de imports cobre a classe de erro que TypeScript pegaria aqui.' },
+    { icone: 'Swift', nome: 'Swift', papel: 'App da barra de menus', porque: 'AppKit nativo com NSStatusItem. Anel animado a 30 fps, sem Electron e sem dependência.' },
     { icone: 'Apple', nome: 'macOS', papel: 'Fonte dos dados', porque: 'du, lsof, ps, vm_stat, ioreg, system_profiler, plutil, sips, launchctl, pmset e defaults.' },
   ]},
-  { grupo: 'Distribuicao', itens: [
-    { icone: 'Docker', nome: 'Docker', papel: 'Interface na VPS', porque: 'A interface roda num conteiner na VPS Contabo, em mac.estevamsouza.com.br. A VPS nao le nada: so desenha e repassa ao Mac.' },
-    { icone: 'Traefikproxy', nome: 'Traefik', papel: 'HTTPS e roteamento', porque: 'O proxy do EasyPanel termina o TLS com Let\'s Encrypt e entrega ao conteiner, com HSTS e cabecalhos de seguranca.' },
-    { icone: 'Ubuntu', nome: 'Tunel SSH reverso', papel: 'Mac ligado a VPS', porque: 'O Mac abre a conexao (nunca o contrario), com usuario restrito que so pode encaminhar uma porta. Do lado do Mac, um portao exige o token antes de tocar no agente.' },
-    { icone: 'Pwa', nome: 'PWA', papel: 'App instalavel', porque: 'Manifest, service worker que cacheia apenas a casca, e atalhos. Instala no Mac, no iPhone e no Android.' },
-    { icone: 'Github', nome: 'GitHub', papel: 'Codigo', porque: 'Repositorio privado. Credenciais ficam fora por .gitignore e o remote nao carrega token.' },
+  { grupo: 'Distribuição', itens: [
+    { icone: 'Docker', nome: 'Docker', papel: 'Interface na VPS', porque: 'A interface roda num contêiner na VPS Contabo, em mac.estevamsouza.com.br. A VPS não lê nada: só desenha e repassa ao Mac.' },
+    { icone: 'Traefikproxy', nome: 'Traefik', papel: 'HTTPS e roteamento', porque: 'O proxy do EasyPanel termina o TLS com Let\'s Encrypt e entrega ao contêiner, com HSTS e cabeçalhos de segurança.' },
+    { icone: 'Ubuntu', nome: 'Túnel SSH reverso', papel: 'Mac ligado à VPS', porque: 'O Mac abre a conexão (nunca o contrário), com usuário restrito que só pode encaminhar uma porta. Do lado do Mac, um portão exige o token antes de tocar no agente.' },
+    { icone: 'Pwa', nome: 'PWA', papel: 'App instalável', porque: 'Manifest, service worker que cacheia apenas a casca, e atalhos. Instala no Mac, no iPhone e no Android.' },
+    { icone: 'Github', nome: 'GitHub', papel: 'Código', porque: 'Repositório privado. Credenciais ficam fora por .gitignore e o remote não carrega token.' },
     { icone: 'Openssh', nome: 'OpenSSH', papel: 'Backup na VPS', porque: 'rsync sobre SSH com chave dedicada. A senha de root nunca entra no sistema.' },
   ]},
 ];
 
 const PRINCIPIOS = [
   { icone: ShieldCheck, titulo: 'Sem shell', texto: 'Todo comando roda por execFile com argumentos separados. Nome de arquivo nunca vira comando.' },
-  { icone: ShieldCheck, titulo: 'Sem sudo', texto: 'Nada que exija administrador roda pelo painel. O que precisa, ele mostra para voce rodar.' },
-  { icone: ShieldCheck, titulo: 'Duas etapas', texto: 'Exclusao e encerramento simulam primeiro e exigem confirmacao explicita.' },
+  { icone: ShieldCheck, titulo: 'Sem sudo', texto: 'Nada que exija administrador roda pelo painel. O que precisa, ele mostra para você rodar.' },
+  { icone: ShieldCheck, titulo: 'Duas etapas', texto: 'Exclusão e encerramento simulam primeiro e exigem confirmação explícita.' },
   { icone: ShieldCheck, titulo: 'Registro append-only', texto: 'Tudo, inclusive o que foi bloqueado, vai para ~/.mac-control/audit.jsonl.' },
 ];
 
@@ -50,14 +50,14 @@ export default function Tecnologias() {
     <div className="fade">
       <Cabecalho
         titulo="Tecnologias"
-        sub="Com o que este sistema foi construido, e por que cada peca esta aqui. Os numeros sao lidos do proprio projeto agora."
+        sub="Com o que este sistema foi construído, e por que cada peça está aqui. Os números são lidos do próprio projeto agora."
       />
 
       {d && (
         <div className="grid g4" style={{ marginBottom: 14 }}>
           <div className="stat"><div className="stat-k">Rotas</div><div className="stat-v">{d.projeto.rotas}</div><div className="stat-s">{d.projeto.apis} endpoints de API</div></div>
-          <div className="stat"><div className="stat-k">Linhas de codigo</div><div className="stat-v">{totalLinhas.toLocaleString('pt-BR')}</div><div className="stat-s">{d.porExtensao.reduce((s, x) => s + x.arquivos, 0)} arquivos</div></div>
-          <div className="stat"><div className="stat-k">Dependencias</div><div className="stat-v">{d.dependencias.length}</div><div className="stat-s">de producao e build</div></div>
+          <div className="stat"><div className="stat-k">Linhas de código</div><div className="stat-v">{totalLinhas.toLocaleString('pt-BR')}</div><div className="stat-s">{d.porExtensao.reduce((s, x) => s + x.arquivos, 0)} arquivos</div></div>
+          <div className="stat"><div className="stat-k">Dependências</div><div className="stat-v">{d.dependencias.length}</div><div className="stat-s">de produção e build</div></div>
           <div className="stat"><div className="stat-k">Node</div><div className="stat-v" style={{ fontSize: 18 }}>{d.projeto.node}</div><div className="stat-s">{d.projeto.plataforma}</div></div>
         </div>
       )}
@@ -85,7 +85,7 @@ export default function Tecnologias() {
       {d && (
         <div className="grid g2">
           <div className="card">
-            <div className="card-h"><span className="card-t"><FileCode2 size={15} /> Codigo por linguagem</span></div>
+            <div className="card-h"><span className="card-t"><FileCode2 size={15} /> Código por linguagem</span></div>
             {d.porExtensao.slice(0, 8).map((x) => {
               const max = d.porExtensao[0].linhas || 1;
               return (
@@ -103,7 +103,7 @@ export default function Tecnologias() {
           </div>
 
           <div className="card">
-            <div className="card-h"><span className="card-t"><Package size={15} /> Dependencias instaladas</span></div>
+            <div className="card-h"><span className="card-t"><Package size={15} /> Dependências instaladas</span></div>
             <div className="tw">
               <table>
                 <thead><tr><th>Pacote</th><th className="num">Declarada</th><th className="num">Instalada</th></tr></thead>
@@ -119,7 +119,7 @@ export default function Tecnologias() {
               </table>
             </div>
             <div className="note" style={{ marginTop: 12 }}>
-              Seis dependencias no total. Tudo mais e escrito a mao: o CSS, os graficos SVG, o
+              Seis dependências no total. Tudo mais é escrito à mão: o CSS, os gráficos SVG, o
               cliente HTTP, o sistema de avisos e o motor de regras do agente.
             </div>
           </div>
@@ -127,7 +127,7 @@ export default function Tecnologias() {
       )}
 
       <div className="card">
-        <div className="card-h"><span className="card-t"><ShieldCheck size={15} /> Principios que o codigo segue</span></div>
+        <div className="card-h"><span className="card-t"><ShieldCheck size={15} /> Princípios que o código segue</span></div>
         <div className="grid g4">
           {PRINCIPIOS.map((p) => {
             const I = p.icone;

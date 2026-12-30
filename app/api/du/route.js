@@ -12,7 +12,7 @@ export async function GET(req) {
   const started = Date.now();
   const r = await run('du', ['-k', '-x', '-d', '1', chk.path], { timeout: 300000 });
   if (!r.stdout.trim()) {
-    return Response.json({ error: 'Nada legivel nesse caminho (permissao ou caminho inexistente).' }, { status: 400 });
+    return Response.json({ error: 'Nada legível nesse caminho (permissão ou caminho inexistente).' }, { status: 400 });
   }
 
   const rows = r.stdout.trim().split('\n').map((l) => {

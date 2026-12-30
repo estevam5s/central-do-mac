@@ -38,7 +38,7 @@ export default function Processos() {
     <div className="fade">
       <Cabecalho
         titulo="Processos"
-        sub="Tudo que esta rodando, ordenavel por consumo. Selecione e encerre: o painel simula antes e recusa o que sustenta a sessao do macOS."
+        sub="Tudo que está rodando, ordenável por consumo. Selecione e encerre: o painel simula antes e recusa o que sustenta a sessão do macOS."
         acao={
           <div className="row">
             <button className={`btn sm${auto ? ' primary' : ''}`} onClick={() => setAuto((v) => !v)}>
@@ -59,11 +59,11 @@ export default function Processos() {
             <div className="stat"><div className="stat-k">Processos</div><div className="stat-v">{d.total}</div><div className="stat-s">{d.meus} seus</div></div>
             <div className="stat">
               <div className="stat-k">CPU somada</div><div className="stat-v">{somaCpu.toFixed(0)}%</div>
-              <div className="stat-s">de {d.cpus * 100}% disponiveis</div>
+              <div className="stat-s">de {d.cpus * 100}% disponíveis</div>
               <div style={{ marginTop: 8 }}><Bar frac={somaCpu / (d.cpus * 100)} /></div>
             </div>
             <div className="stat">
-              <div className="stat-k">Memoria residente</div><div className="stat-v">{bytes(somaMem)}</div>
+              <div className="stat-k">Memória residente</div><div className="stat-v">{bytes(somaMem)}</div>
               <div className="stat-s">de {bytes(d.totalMem)}</div>
               <div style={{ marginTop: 8 }}><Bar frac={somaMem / d.totalMem} /></div>
             </div>
@@ -83,9 +83,9 @@ export default function Processos() {
               <span className="card-t"><Cpu size={15} /> Rodando agora</span>
               <div className="row">
                 <button className={`btn sm${ordem === 'cpu' ? ' primary' : ''}`} onClick={() => setOrdem('cpu')}>Por CPU</button>
-                <button className={`btn sm${ordem === 'mem' ? ' primary' : ''}`} onClick={() => setOrdem('mem')}>Por memoria</button>
+                <button className={`btn sm${ordem === 'mem' ? ' primary' : ''}`} onClick={() => setOrdem('mem')}>Por memória</button>
                 <button className={`btn sm${soMeus ? ' primary' : ''}`} onClick={() => setSoMeus((v) => !v)}>
-                  <User size={12} /> {soMeus ? 'So os meus' : 'Todos, inclusive root'}
+                  <User size={12} /> {soMeus ? 'Só os meus' : 'Todos, inclusive root'}
                 </button>
                 <div style={{ width: 170 }}>
                   <input type="text" placeholder="nome ou PID" value={filtro} onChange={(e) => setFiltro(e.target.value)} />
@@ -98,9 +98,9 @@ export default function Processos() {
                 <thead>
                   <tr>
                     <th style={{ width: 30 }} />
-                    <th>Processo</th><th className="num">PID</th><th>Usuario</th>
-                    <th className="num">CPU</th><th style={{ width: 90 }} /><th className="num">Memoria</th>
-                    <th className="num">Ativo ha</th><th />
+                    <th>Processo</th><th className="num">PID</th><th>Usuário</th>
+                    <th className="num">CPU</th><th style={{ width: 90 }} /><th className="num">Memória</th>
+                    <th className="num">Ativo há</th><th />
                   </tr>
                 </thead>
                 <tbody>

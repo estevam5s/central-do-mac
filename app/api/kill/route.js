@@ -18,7 +18,7 @@ async function detalhes(pid) {
 
 export async function POST(req) {
   let body;
-  try { body = await req.json(); } catch { return Response.json({ error: 'JSON invalido.' }, { status: 400 }); }
+  try { body = await req.json(); } catch { return Response.json({ error: 'JSON inválido.' }, { status: 400 }); }
 
   const { pids = [], sinal = 'TERM', dryRun = true, motivo = '' } = body;
   if (!Array.isArray(pids) || pids.length === 0) {
@@ -26,20 +26,20 @@ export async function POST(req) {
   }
   if (pids.length > 200) return Response.json({ error: 'Lote grande demais.' }, { status: 400 });
   if (!['TERM', 'KILL', 'INT', 'HUP'].includes(sinal)) {
-    return Response.json({ error: 'Sinal invalido.' }, { status: 400 });
+    return Response.json({ error: 'Sinal inválido.' }, { status: 400 });
   }
 
   const resultados = [];
   for (const bruto of pids) {
     const pid = Number(bruto);
     if (!Number.isInteger(pid) || pid <= 0) {
-      resultados.push({ pid: bruto, status: 'invalido', detalhe: 'PID nao numerico.' });
+      resultados.push({ pid: bruto, status: 'invalido', detalhe: 'PID não numérico.' });
       continue;
     }
 
     const info = await detalhes(pid);
     if (!info) {
-      resultados.push({ pid, status: 'inexistente', detalhe: 'Processo ja nao esta rodando.' });
+      resultados.push({ pid, status: 'inexistente', detalhe: 'Processo já não está rodando.' });
       continue;
     }
 
@@ -67,7 +67,7 @@ export async function POST(req) {
     } else {
       resultados.push({
         pid, ...info, status: 'erro',
-        detalhe: (r.stderr || '').trim() || 'kill falhou. Processo de outro usuario exige sudo.',
+        detalhe: (r.stderr || '').trim() || 'kill falhou. Processo de outro usuário exige sudo.',
       });
     }
   }

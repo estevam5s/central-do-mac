@@ -10,7 +10,7 @@ import { bytes, Cabecalho, Carregando, Copiar } from '@/components/ui';
 import { usarAvisos } from '@/components/Avisos';
 
 const SECOES = [
-  { chave: 'brewFormulas', rotulo: 'Homebrew (formulas)', icone: Boxes, gerar: (v) => v.length ? `brew install ${v.join(' ')}` : null },
+  { chave: 'brewFormulas', rotulo: 'Homebrew (fórmulas)', icone: Boxes, gerar: (v) => v.length ? `brew install ${v.join(' ')}` : null },
   { chave: 'brewCasks',    rotulo: 'Homebrew (apps)',     icone: AppWindow, gerar: (v) => v.length ? `brew install --cask ${v.join(' ')}` : null },
   { chave: 'brewTaps',     rotulo: 'Homebrew (taps)',     icone: Boxes, gerar: (v) => v.map((t) => `brew tap ${t}`).join('\n') },
   { chave: 'npmGlobais',   rotulo: 'npm globais',         icone: Boxes, gerar: (v) => v.length ? `npm install -g ${v.map((x) => x.split('@').slice(0, -1).join('@') || x).join(' ')}` : null },
@@ -18,7 +18,7 @@ const SECOES = [
   { chave: 'cargoBins',    rotulo: 'Rust (cargo)',        icone: FileCode2, gerar: (v) => v.map((c) => `cargo install ${c}`).join('\n') },
   { chave: 'gems',         rotulo: 'Ruby (gems)',         icone: FileCode2, gerar: (v) => v.length ? `gem install ${v.join(' ')}` : null },
   { chave: 'nodeVersoes',  rotulo: 'Node (nvm)',          icone: FileCode2, gerar: (v) => v.map((x) => `nvm install ${x.replace(/^v/, '')}`).join('\n') },
-  { chave: 'vscodeExt',    rotulo: 'Extensoes VS Code',   icone: Palette, gerar: (v) => v.map((e) => `code --install-extension ${e}`).join('\n') },
+  { chave: 'vscodeExt',    rotulo: 'Extensões VS Code',   icone: Palette, gerar: (v) => v.map((e) => `code --install-extension ${e}`).join('\n') },
   { chave: 'ajustes',      rotulo: 'Ajustes do macOS',    icone: Settings2, gerar: (v) => v.map((a) => `defaults write ${a.dominio} ${a.chave} "${a.valor}"`).join('\n') },
 ];
 
@@ -36,7 +36,7 @@ export default function PosInstall() {
   };
   useEffect(carregar, []);
 
-  if (!d) return <><Cabecalho titulo="Pos-instalacao" sub="Reconstruir esta maquina do zero." /><Carregando texto="Inventariando tudo. Isso leva um tempo." /></>;
+  if (!d) return <><Cabecalho titulo="Pós-instalação" sub="Reconstruir esta máquina do zero." /><Carregando texto="Inventariando tudo. Isso leva um tempo." /></>;
 
   const inv = d.inventario;
   const alternar = (k) => setLigadas((s) => { const n = new Set(s); n.has(k) ? n.delete(k) : n.add(k); return n; });
@@ -68,15 +68,15 @@ export default function PosInstall() {
   return (
     <div className="fade">
       <Cabecalho
-        titulo="Pos-instalacao"
-        sub="Inventaria o que existe nesta maquina e monta um script que reconstroi tudo num Mac novo: gerenciadores, apps, extensoes, ajustes e dotfiles."
+        titulo="Pós-instalação"
+        sub="Inventaria o que existe nesta máquina e monta um script que reconstrói tudo num Mac novo: gerenciadores, apps, extensões, ajustes e dotfiles."
         acao={<button className="btn" onClick={carregar} disabled={carregando}>{carregando ? <span className="spin" /> : <RefreshCw size={14} />} Reinventariar</button>}
       />
 
       <div className="grid g4" style={{ marginBottom: 14 }}>
-        <div className="stat"><div className="stat-k">Maquina</div><div className="stat-v" style={{ fontSize: 16 }}>{d.maquina.host}</div><div className="stat-s">macOS {d.maquina.macos} · {d.maquina.arch}</div></div>
+        <div className="stat"><div className="stat-k">Máquina</div><div className="stat-v" style={{ fontSize: 16 }}>{d.maquina.host}</div><div className="stat-s">macOS {d.maquina.macos} · {d.maquina.arch}</div></div>
         <div className="stat"><div className="stat-k">Pacotes</div><div className="stat-v">{['brewFormulas','brewCasks','npmGlobais','pipPacotes','cargoBins','gems'].reduce((s,k)=>s+(inv[k]?.length||0),0)}</div><div className="stat-s">de 6 gerenciadores</div></div>
-        <div className="stat"><div className="stat-k">Aplicativos</div><div className="stat-v">{inv.apps?.length || 0}</div><div className="stat-s">{inv.vscodeExt?.length || 0} extensoes VS Code</div></div>
+        <div className="stat"><div className="stat-k">Aplicativos</div><div className="stat-v">{inv.apps?.length || 0}</div><div className="stat-s">{inv.vscodeExt?.length || 0} extensões VS Code</div></div>
         <div className="stat"><div className="stat-k">Dados pessoais</div><div className="stat-v">{bytes(inv.pastas?.reduce((s, p) => s + p.tamanho, 0) || 0)}</div><div className="stat-s">{inv.dotfiles?.length || 0} dotfiles</div></div>
       </div>
 
@@ -103,7 +103,7 @@ export default function PosInstall() {
                   {on && n > 0 && <Check size={12} className="ok" style={{ marginLeft: 'auto' }} />}
                 </span>
                 <span className="atalho-valor">{n}</span>
-                <span className="mini dim">{n ? (on ? 'incluido' : 'fora do script') : 'nada encontrado'}</span>
+                <span className="mini dim">{n ? (on ? 'incluído' : 'fora do script') : 'nada encontrado'}</span>
               </button>
             );
           })}
@@ -133,7 +133,7 @@ export default function PosInstall() {
 
       <div className="grid g2">
         <div className="card">
-          <div className="card-h"><span className="card-t"><FolderTree size={15} /> Dados que o script nao carrega</span></div>
+          <div className="card-h"><span className="card-t"><FolderTree size={15} /> Dados que o script não carrega</span></div>
           <p className="mini muted" style={{ marginTop: 0 }}>
             Script reinstala programas. Arquivos precisam de backup de verdade: use a rota Backup na VPS.
           </p>
@@ -166,7 +166,7 @@ export default function PosInstall() {
         </div>
         <div className="tw">
           <table>
-            <thead><tr><th>Ferramenta</th><th>Versao</th><th>Caminho</th></tr></thead>
+            <thead><tr><th>Ferramenta</th><th>Versão</th><th>Caminho</th></tr></thead>
             <tbody>
               {(inv.versoes || []).map((v) => (
                 <tr key={v.nome}>
@@ -184,8 +184,8 @@ export default function PosInstall() {
         <div className="card">
           <div className="card-h"><span className="card-t"><TerminalSquare size={15} /> Shell</span></div>
           <table><tbody>
-            <tr><td className="muted">Shell padrao</td><td className="num">{inv.shell?.shell || '--'}</td></tr>
-            <tr><td className="muted">oh-my-zsh</td><td className="num">{inv.shell?.config?.ohmyzsh ? 'sim' : 'nao'}</td></tr>
+            <tr><td className="muted">Shell padrão</td><td className="num">{inv.shell?.shell || '--'}</td></tr>
+            <tr><td className="muted">oh-my-zsh</td><td className="num">{inv.shell?.config?.ohmyzsh ? 'sim' : 'não'}</td></tr>
             {inv.shell?.config?.tema && <tr><td className="muted">Tema</td><td className="num">{inv.shell.config.tema}</td></tr>}
             <tr><td className="muted">Linhas no .zshrc</td><td className="num">{inv.shell?.config?.linhas ?? '--'}</td></tr>
             <tr><td className="muted">Aliases</td><td className="num">{inv.shell?.config?.aliases?.length ?? 0}</td></tr>
@@ -210,7 +210,7 @@ export default function PosInstall() {
               </tbody></table>
               {inv.homebrewInfo.servicos?.length > 0 && (
                 <>
-                  <div className="mini dim" style={{ margin: '12px 0 6px' }}>Servicos gerenciados pelo brew</div>
+                  <div className="mini dim" style={{ margin: '12px 0 6px' }}>Serviços gerenciados pelo brew</div>
                   <table>
                     <tbody>
                       {inv.homebrewInfo.servicos.map((sv) => (
@@ -224,14 +224,14 @@ export default function PosInstall() {
                 </>
               )}
             </>
-          ) : <div className="empty">Homebrew nao encontrado.</div>}
+          ) : <div className="empty">Homebrew não encontrado.</div>}
         </div>
       </div>
 
       <div className="grid g2">
         <div className="card">
           <div className="card-h">
-            <span className="card-t"><Code2 size={15} /> Configuracao do VS Code</span>
+            <span className="card-t"><Code2 size={15} /> Configuração do VS Code</span>
             {inv.vscodeConfig?.settings && <Copiar texto={inv.vscodeConfig.settings.conteudo} rotulo="Copiar settings" />}
           </div>
           {inv.vscodeConfig?.settings ? (
@@ -261,7 +261,7 @@ export default function PosInstall() {
       <div className="card">
         <div className="card-h">
           <span className="card-t"><Settings2 size={15} /> Ajustes do macOS</span>
-          <span className="mini dim">{inv.ajustesCompletos?.length || 0} dominios lidos</span>
+          <span className="mini dim">{inv.ajustesCompletos?.length || 0} domínios lidos</span>
         </div>
         {(inv.ajustesCompletos || []).map((dom) => (
           <div key={dom.dominio} style={{ marginBottom: 14 }}>
@@ -282,7 +282,7 @@ export default function PosInstall() {
       <div className="card">
         <div className="card-h"><span className="card-t"><AppWindow size={15} /> Aplicativos instalados ({inv.apps?.length || 0})</span></div>
         <p className="mini muted" style={{ marginTop: 0 }}>
-          Os que vieram do Homebrew ja estao no script. Os demais foram baixados na mao ou pela App Store,
+          Os que vieram do Homebrew já estão no script. Os demais foram baixados à mão ou pela App Store,
           e precisam ser reinstalados um a um.
         </p>
         <div className="row">

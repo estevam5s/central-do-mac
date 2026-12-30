@@ -11,29 +11,29 @@ export async function GET(req) {
   const id = new URL(req.url).searchParams.get('id');
   if (id) {
     const t = await ler(id);
-    return t ? Response.json(t) : Response.json({ error: 'Tarefa nao encontrada.' }, { status: 404 });
+    return t ? Response.json(t) : Response.json({ error: 'Tarefa não encontrada.' }, { status: 404 });
   }
   return Response.json({ tarefas: await listar(20) });
 }
 
 export async function POST(req) {
   let body;
-  try { body = await req.json(); } catch { return Response.json({ error: 'JSON invalido.' }, { status: 400 }); }
+  try { body = await req.json(); } catch { return Response.json({ error: 'JSON inválido.' }, { status: 400 }); }
 
   const { caminhos = [], rotulo = '', dryRun = false, comprimir = true, excluirCaches = true } = body;
   if (!Array.isArray(caminhos) || !caminhos.length) {
     return Response.json({ error: 'Nenhum caminho selecionado.' }, { status: 400 });
   }
-  if (caminhos.length > 500) return Response.json({ error: 'Selecao grande demais (limite 500).' }, { status: 400 });
+  if (caminhos.length > 500) return Response.json({ error: 'Seleção grande demais (limite 500).' }, { status: 400 });
 
   const cfg = await config();
-  if (!cfg) return Response.json({ error: 'VPS nao configurada.' }, { status: 400 });
+  if (!cfg) return Response.json({ error: 'VPS não configurada.' }, { status: 400 });
 
   // valida cada caminho antes de qualquer coisa
   const validos = [];
   for (const c of caminhos) {
     const chk = assertReadable(c);
-    if (!chk.ok) return Response.json({ error: `Caminho invalido: ${c}` }, { status: 400 });
+    if (!chk.ok) return Response.json({ error: `Caminho inválido: ${c}` }, { status: 400 });
     validos.push(chk.path);
   }
 
@@ -44,7 +44,7 @@ export async function POST(req) {
   if (!dryRun) {
     const mk = await remoto(cfg, `mkdir -p '${destino}' && echo ok`, 30000);
     if (!mk.ok) {
-      return Response.json({ error: `Nao consegui criar ${destino} na VPS: ${mk.motivo}` }, { status: 502 });
+      return Response.json({ error: `Não consegui criar ${destino} na VPS: ${mk.motivo}` }, { status: 502 });
     }
   }
 

@@ -114,14 +114,14 @@ function Portao({ estado, erro, aoTentar }) {
           <span className="brand-mark"><Laptop size={16} /></span>
           <div>
             <div style={{ fontWeight: 600, fontSize: 15 }}>Conectar ao seu Mac</div>
-            <div className="mini dim">Esta pagina vem da VPS. Os dados vem da sua maquina, pelo tunel.</div>
+            <div className="mini dim">Esta página vem da VPS. Os dados vem da sua máquina, pelo túnel.</div>
           </div>
         </div>
 
         {/* ---- diagnostico ---- */}
         <div className="card" style={{ margin: '16px 0', background: 'var(--panel-2)' }}>
           <div className="spread" style={{ marginBottom: 10 }}>
-            <span className="card-t"><Stethoscope size={14} /> Diagnostico</span>
+            <span className="card-t"><Stethoscope size={14} /> Diagnóstico</span>
             <button className="btn sm" onClick={rodarDiag} disabled={rodando}>
               {rodando ? <span className="spin" /> : null} Testar de novo
             </button>
@@ -145,22 +145,22 @@ function Portao({ estado, erro, aoTentar }) {
           <div className="note perigo" style={{ marginBottom: 14 }}>
             <strong>Falta liberar o acesso a rede local.</strong>
             <p className="mini" style={{ margin: '8px 0' }}>
-              O {nav.nome} passou a exigir permissao para um site da internet conversar com o
-              <code className="inline"> 127.0.0.1</code> da sua maquina. Nao e erro de configuracao: o agente,
-              o token e a origem estao todos corretos.
+              O {nav.nome} passou a exigir permissão para um site da internet conversar com o
+              <code className="inline"> 127.0.0.1</code> da sua máquina. Não é erro de configuração: o agente,
+              o token e a origem estão todos corretos.
             </p>
             <ol className="mini" style={{ margin: '8px 0 0', paddingLeft: 18, lineHeight: 1.9 }}>
               <li>Clique em <strong>Testar de novo</strong> aqui em cima.</li>
-              <li>O {nav.nome} mostra um aviso na barra de endereco pedindo acesso a rede local. Escolha <strong>Permitir</strong>.</li>
-              <li>Se ja tiver recusado antes: clique no <strong>cadeado</strong> ao lado do endereco, entre em
-                  <strong> Configuracoes do site</strong> e mude <strong>Acesso a rede local</strong> para <strong>Permitir</strong>.</li>
+              <li>O {nav.nome} mostra um aviso na barra de endereço pedindo acesso a rede local. Escolha <strong>Permitir</strong>.</li>
+              <li>Se já tiver recusado antes: clique no <strong>cadeado</strong> ao lado do endereço, entre em
+                  <strong> Configurações do site</strong> e mude <strong>Acesso a rede local</strong> para <strong>Permitir</strong>.</li>
             </ol>
             <div className="mini dim" style={{ marginTop: 10 }}>
-              Sem estomago para isso? A versao local nao tem essa exigencia e e identica.
+              Sem estômago para isso? A versão local não tem essa exigência e é idêntica.
             </div>
             <div style={{ marginTop: 10 }}>
               <a className="btn primary" href={local} target="_blank" rel="noreferrer">
-                <ExternalLink size={14} /> Abrir a versao local ({local})
+                <ExternalLink size={14} /> Abrir a versão local ({local})
               </a>
             </div>
           </div>
@@ -169,11 +169,11 @@ function Portao({ estado, erro, aoTentar }) {
         {(causa === 'tunel' || causa === 'vps') && (
           <div className="note perigo" style={{ marginBottom: 14 }}>
             {causa === 'vps'
-              ? <><strong>A VPS nao respondeu.</strong> Sem internet, ou o servidor esta fora do ar.</>
-              : <><strong>O seu Mac nao esta conectado a VPS.</strong> No Mac, abra o app <strong>Central do Mac</strong>: ele sobe o agente e religa o tunel. Se estiver no proprio Mac, a versao local funciona sem tunel.</>}
+              ? <><strong>A VPS não respondeu.</strong> Sem internet, ou o servidor está fora do ar.</>
+              : <><strong>O seu Mac não está conectado à VPS.</strong> No Mac, abra o app <strong>Central do Mac</strong>: ele sobe o agente e religa o túnel. Se estiver no próprio Mac, a versão local funciona sem túnel.</>}
             <div style={{ marginTop: 10 }}>
               <a className="btn primary" href={local} target="_blank" rel="noreferrer">
-                <ExternalLink size={14} /> Abrir a versao local ({local})
+                <ExternalLink size={14} /> Abrir a versão local ({local})
               </a>
             </div>
             <pre className="code" style={{ marginTop: 10 }}>{`launchctl kickstart -k gui/$(id -u)/com.centraldomac.tunel`}</pre>
@@ -190,32 +190,32 @@ function Portao({ estado, erro, aoTentar }) {
           <div className="note perigo" style={{ marginBottom: 14 }}>
             {causa === 'navegador' ? (
               <>
-                <strong>O {nav.nome} nao deixa uma pagina da internet falar com o seu localhost.</strong>
-                {nav.nome === 'Brave' && <div className="mini" style={{ marginTop: 6 }}>No Brave: clique no leao na barra de endereco e desative o escudo para este site. Ou use o Chrome.</div>}
-                {nav.nome === 'Safari' && <div className="mini" style={{ marginTop: 6 }}>O Safari bloqueia isso de vez, sem opcao para liberar. Use o Chrome.</div>}
+                <strong>O {nav.nome} não deixa uma página da internet falar com o seu localhost.</strong>
+                {nav.nome === 'Brave' && <div className="mini" style={{ marginTop: 6 }}>No Brave: clique no leao na barra de endereço e desative o escudo para este site. Ou use o Chrome.</div>}
+                {nav.nome === 'Safari' && <div className="mini" style={{ marginTop: 6 }}>O Safari bloqueia isso de vez, sem opção para liberar. Use o Chrome.</div>}
               </>
             ) : (
-              <><strong>O agente nao respondeu.</strong> Abra o app <strong>Central do Mac</strong>, ou rode <code className="inline">./iniciar.sh</code> no projeto.</>
+              <><strong>O agente não respondeu.</strong> Abra o app <strong>Central do Mac</strong>, ou rode <code className="inline">./iniciar.sh</code> no projeto.</>
             )}
             <div style={{ marginTop: 10 }}>
               <a className="btn primary" href={local} target="_blank" rel="noreferrer">
-                <ExternalLink size={14} /> Abrir a versao local ({local})
+                <ExternalLink size={14} /> Abrir a versão local ({local})
               </a>
             </div>
             <div className="mini dim" style={{ marginTop: 8 }}>
-              A versao local tem exatamente as mesmas telas, sem depender do navegador liberar nada. Da para
-              instalar como app por ali tambem.
+              A versão local tem exatamente as mesmas telas, sem depender do navegador liberar nada. Dá para
+              instalar como app por ali também.
             </div>
           </div>
         )}
 
         {(causa === 'origem' || causa === 'cors') && (
           <div className="note perigo" style={{ marginBottom: 14 }}>
-            <strong>O agente nao reconhece esta origem.</strong> No seu Mac:
+            <strong>O agente não reconhece esta origem.</strong> No seu Mac:
             <pre className="code" style={{ marginTop: 8 }}>{`cd ${PASTA}
 ./parear.sh ${origem}
 ./parar.sh && ./iniciar.sh`}</pre>
-            <div className="mini dim" style={{ marginTop: 6 }}>O reinicio e obrigatorio: as origens sao lidas so na partida.</div>
+            <div className="mini dim" style={{ marginTop: 6 }}>O reinicio e obrigatório: as origens são lidas só na partida.</div>
           </div>
         )}
 
@@ -235,7 +235,7 @@ function Portao({ estado, erro, aoTentar }) {
               <X size={14} /> Limpar
             </button>
             <a className="btn ghost" href={local} target="_blank" rel="noreferrer">
-              <ExternalLink size={13} /> versao local
+              <ExternalLink size={13} /> versão local
             </a>
           </div>
         </form>

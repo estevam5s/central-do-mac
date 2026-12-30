@@ -1,8 +1,8 @@
 export const dynamic = 'force-dynamic';
 
 /**
- * So existe na copia hospedada (VPS). Diz se a interface esta na nuvem e se
- * o tunel do Mac esta de pe, sem precisar de token: nao revela nada do Mac
+ * So existe na copia hospedada (VPS). Diz se a interface está na nuvem e se
+ * o tunel do Mac está de pe, sem precisar de token: nao revela nada do Mac
  * alem de "alcancavel ou nao".
  */
 export async function GET() {
@@ -20,6 +20,6 @@ export async function GET() {
     onde: hospedado ? 'vps' : 'local',
     relay: hospedado,
     tunel,
-    aviso: 'A interface vem da VPS. Os dados vem do agente que roda no seu Mac, pelo tunel.',
+    aviso: 'A interface vem da VPS. Os dados vem do agente que roda no seu Mac, pelo túnel.',
   }, { headers: { 'cache-control': 'no-store' } });
 }

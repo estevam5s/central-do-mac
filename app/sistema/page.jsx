@@ -8,14 +8,14 @@ import { api } from '@/lib/cliente';
 import { bytes, Cabecalho, Carregando, Copiar } from '@/components/ui';
 
 const ICONE_GRUPO = {
-  Maquina: Laptop, Conectividade: Wifi, Armazenamento: HardDrive,
-  Software: Package, Seguranca: Shield,
+  'Máquina': Laptop, Conectividade: Wifi, Armazenamento: HardDrive,
+  Software: Package, 'Segurança': Shield,
 };
 
 /** Nomes tecnicos do system_profiler viram portugues legivel. */
 const RENOMEAR = {
-  _name: 'Nome', machine_model: 'Modelo', machine_name: 'Maquina', chip_type: 'Chip',
-  number_processors: 'Nucleos', physical_memory: 'Memoria', serial_number: 'Numero de serie',
+  _name: 'Nome', machine_model: 'Modelo', machine_name: 'Máquina', chip_type: 'Chip',
+  number_processors: 'Núcleos', physical_memory: 'Memória', serial_number: 'Número de série',
   platform_UUID: 'UUID da plataforma', boot_rom_version: 'Firmware', os_version: 'Versao do sistema',
   kernel_version: 'Kernel', uptime: 'Tempo ligado', user_name: 'Usuario', local_host_name: 'Nome local',
   activation_lock_status: 'Bloqueio de ativacao', provisioning_UDID: 'UDID',
@@ -54,7 +54,7 @@ export default function Sistema() {
       .finally(() => setCarregando(null));
   };
 
-  if (!indice) return <><Cabecalho titulo="Sistema" sub="Tudo que esta maquina sabe sobre si mesma." /><Carregando /></>;
+  if (!indice) return <><Cabecalho titulo="Sistema" sub="Tudo que está máquina sabe sobre si mesma." /><Carregando /></>;
 
   const grupos = {};
   for (const c of indice.categorias) (grupos[c.grupo] ||= []).push(c);
@@ -65,7 +65,7 @@ export default function Sistema() {
     <div className="fade">
       <Cabecalho
         titulo="Sistema"
-        sub="Tudo que o macOS sabe sobre esta maquina, lido do system_profiler ao vivo. Numero de serie e UUIDs vem mascarados."
+        sub="Tudo que o macOS sabe sobre esta máquina, lido do system_profiler ao vivo. Número de série e UUIDs vêm mascarados."
         acao={
           <button className={`btn${revelar ? ' danger' : ''}`} onClick={() => setRevelar((v) => !v)}>
             {revelar ? <EyeOff size={14} /> : <Eye size={14} />} {revelar ? 'Ocultar identificadores' : 'Revelar identificadores'}
@@ -74,10 +74,10 @@ export default function Sistema() {
       />
 
       <div className="grid g4" style={{ marginBottom: 14 }}>
-        <div className="stat"><div className="stat-k">Maquina</div><div className="stat-v" style={{ fontSize: 17 }}>{b.host}</div><div className="stat-s">{b.plataforma}</div></div>
-        <div className="stat"><div className="stat-k">Processador</div><div className="stat-v" style={{ fontSize: 17 }}>{b.modeloCpu}</div><div className="stat-s">{b.cpus} nucleos · {b.arch}</div></div>
-        <div className="stat"><div className="stat-k">Memoria</div><div className="stat-v">{bytes(b.memoria)}</div><div className="stat-s">carga {b.carga.map((x) => x.toFixed(2)).join(' ')}</div></div>
-        <div className="stat"><div className="stat-k">Ligado ha</div><div className="stat-v">{Math.floor(b.uptimeSeg / 86400)}d</div><div className="stat-s">{Math.floor((b.uptimeSeg % 86400) / 3600)}h {Math.floor((b.uptimeSeg % 3600) / 60)}min</div></div>
+        <div className="stat"><div className="stat-k">Máquina</div><div className="stat-v" style={{ fontSize: 17 }}>{b.host}</div><div className="stat-s">{b.plataforma}</div></div>
+        <div className="stat"><div className="stat-k">Processador</div><div className="stat-v" style={{ fontSize: 17 }}>{b.modeloCpu}</div><div className="stat-s">{b.cpus} núcleos · {b.arch}</div></div>
+        <div className="stat"><div className="stat-k">Memória</div><div className="stat-v">{bytes(b.memoria)}</div><div className="stat-s">carga {b.carga.map((x) => x.toFixed(2)).join(' ')}</div></div>
+        <div className="stat"><div className="stat-k">Ligado há</div><div className="stat-v">{Math.floor(b.uptimeSeg / 86400)}d</div><div className="stat-s">{Math.floor((b.uptimeSeg % 86400) / 3600)}h {Math.floor((b.uptimeSeg % 3600) / 60)}min</div></div>
       </div>
 
       <div className="card">
@@ -124,7 +124,7 @@ export default function Sistema() {
               <Bloco key={i} item={item} busca={busca} />
             ))}
             {Array.isArray(atual.itens) && atual.itens.length > 300 && (
-              <div className="mini dim">Mostrando 300 de {atual.itens.length}. Use o botao de copiar JSON para o resto.</div>
+              <div className="mini dim">Mostrando 300 de {atual.itens.length}. Use o botão de copiar JSON para o resto.</div>
             )}
             {Array.isArray(atual.itens) && atual.itens.length === 0 && <div className="empty">Nada nesta categoria.</div>}
           </div>

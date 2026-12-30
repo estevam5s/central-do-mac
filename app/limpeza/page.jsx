@@ -10,12 +10,12 @@ import { usarAvisos } from '@/components/Avisos';
 import Apagar from '@/components/Apagar';
 
 const VARREDURAS = [
-  { tipo: 'node_modules', icone: Boxes,       titulo: 'Dependencias Node' },
+  { tipo: 'node_modules', icone: Boxes,       titulo: 'Dependências Node' },
   { tipo: 'next',         icone: Layers,      titulo: 'Builds do Next' },
   { tipo: 'pycache',      icone: FileCode2,   titulo: 'Python' },
   { tipo: 'rust',         icone: Cog,         titulo: 'Rust' },
   { tipo: 'gradle',       icone: Wrench,      titulo: 'Gradle e Android' },
-  { tipo: 'dist',         icone: Package2,    titulo: 'Saidas de build' },
+  { tipo: 'dist',         icone: Package2,    titulo: 'Saídas de build' },
   { tipo: 'dsstore',      icone: FileX,       titulo: '.DS_Store' },
   { tipo: 'logs',         icone: ScrollText,  titulo: 'Logs grandes' },
 ];
@@ -46,8 +46,8 @@ export default function Limpeza() {
         const itens = j.itens || [];
         const total = itens.reduce((s, i) => s + i.size, 0);
         avisar({
-          tipo: 'limpeza', titulo: 'Varredura concluida',
-          texto: `${itens.length} alvos, ${bytes(total)} recuperaveis`,
+          tipo: 'limpeza', titulo: 'Varredura concluída',
+          texto: `${itens.length} alvos, ${bytes(total)} recuperáveis`,
           detalhe: `${((Date.now() - t0) / 1000).toFixed(1)}s`,
         });
       })
@@ -78,7 +78,7 @@ export default function Limpeza() {
     <div className="fade">
       <Cabecalho
         titulo="Limpeza"
-        sub="Caches do macOS, dos navegadores e das ferramentas de desenvolvimento, mais varreduras por tipo de artefato. Tudo aqui e regeneravel."
+        sub="Caches do macOS, dos navegadores e das ferramentas de desenvolvimento, mais varreduras por tipo de artefato. Tudo aqui e regenerável."
       />
 
       <div className="card">
@@ -110,7 +110,7 @@ export default function Limpeza() {
             <div className="spread" style={{ marginBottom: 14, paddingBottom: 14, borderBottom: '1px solid var(--line)' }}>
               <div className="row" style={{ gap: 26 }}>
                 <div>
-                  <div className="stat-k">Recuperavel</div>
+                  <div className="stat-k">Recuperável</div>
                   <div className="stat-v contador">{bytes(total)}</div>
                   <div className="stat-s">{lista.length} alvos</div>
                 </div>
@@ -125,7 +125,7 @@ export default function Limpeza() {
               <div className="row">
                 <button className="btn sm" onClick={() => setSel(lista.map((i) => i.path))}>Marcar tudo</button>
                 <button className="btn sm" onClick={() => setSel(lista.filter((i) => i.risco === 'baixo').map((i) => i.path))}>
-                  <Zap size={12} /> So os de risco baixo
+                  <Zap size={12} /> Só os de risco baixo
                 </button>
                 <button className="btn sm ghost" onClick={() => setSel([])}>Limpar</button>
                 <button className="btn danger" disabled={!sel.length} onClick={() => setDialogo(true)}>
@@ -189,7 +189,7 @@ export default function Limpeza() {
                 </table>
               </div>
             )}
-            {lista.length === 0 && <div className="empty"><Check size={20} className="ok" /><div style={{ marginTop: 6 }}>Nada a limpar aqui. Ja esta em ordem.</div></div>}
+            {lista.length === 0 && <div className="empty"><Check size={20} className="ok" /><div style={{ marginTop: 6 }}>Nada a limpar aqui. Já está em ordem.</div></div>}
           </>
         )}
       </div>
@@ -201,7 +201,7 @@ export default function Limpeza() {
         </div>
         <div className="note perigo" style={{ marginBottom: 12 }}>
           <strong>Nunca rode <code className="inline">find ~ -name node_modules</code> sem limitar as pastas.</strong> Ele
-          tambem acha <code className="inline">~/.nvm/.../lib/node_modules</code>, que e o proprio npm e as CLIs globais.
+          também acha <code className="inline">~/.nvm/.../lib/node_modules</code>, que é o próprio npm e as CLIs globais.
         </div>
         <pre className="code">{`# caches do macOS
 rm -rf ~/Library/Caches/* ~/Library/Logs/*

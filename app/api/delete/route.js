@@ -31,7 +31,7 @@ async function paraLixeira(alvo) {
 
 export async function POST(req) {
   let body;
-  try { body = await req.json(); } catch { return Response.json({ error: 'JSON invalido.' }, { status: 400 }); }
+  try { body = await req.json(); } catch { return Response.json({ error: 'JSON inválido.' }, { status: 400 }); }
 
   const { paths = [], mode = 'trash', dryRun = true, motivo = '' } = body;
   if (!Array.isArray(paths) || paths.length === 0) {
@@ -41,7 +41,7 @@ export async function POST(req) {
     return Response.json({ error: 'Lote grande demais (limite 5000).' }, { status: 400 });
   }
   if (!['trash', 'permanent'].includes(mode)) {
-    return Response.json({ error: 'Modo invalido.' }, { status: 400 });
+    return Response.json({ error: 'Modo inválido.' }, { status: 400 });
   }
 
   const resultados = [];
@@ -60,7 +60,7 @@ export async function POST(req) {
     if (dryRun) {
       resultados.push({
         path: chk.path, status: 'simulado', size,
-        detalhe: chk.sensitive ? 'Contem indicio de dado sensivel (git, credencial, .env). Revise.' : '',
+        detalhe: chk.sensitive ? 'Contêm indício de dado sensível (git, credencial, .env). Revise.' : '',
         sensitive: chk.sensitive, isDir: chk.isDir,
       });
       liberado += size;

@@ -21,7 +21,7 @@ export async function GET(req) {
 
 export async function POST(req) {
   let body;
-  try { body = await req.json(); } catch { return Response.json({ error: 'JSON invalido.' }, { status: 400 }); }
+  try { body = await req.json(); } catch { return Response.json({ error: 'JSON inválido.' }, { status: 400 }); }
   const { acao, dryRun = true } = body;
 
   if (acao === 'apagar') {
@@ -44,7 +44,7 @@ export async function POST(req) {
   }
 
   if (acao === 'esvaziar-finder') {
-    if (body.confirmado !== true) return Response.json({ error: 'Confirmacao ausente.' }, { status: 400 });
+    if (body.confirmado !== true) return Response.json({ error: 'Confirmação ausente.' }, { status: 400 });
     const r = await finderEsvaziar();
     await record({ action: 'lixeira:esvaziar-finder', ok: r.ok, motivo: r.motivo });
     return r.ok ? Response.json(r) : Response.json({ error: 'finder', detalhe: r.motivo || 'O Finder recusou.' }, { status: 502 });
@@ -52,7 +52,7 @@ export async function POST(req) {
 
   if (acao === 'mostrar') {
     const v = await validarItem(body.path);
-    if (!v.ok) return Response.json({ error: 'invalido', detalhe: v.motivo }, { status: 400 });
+    if (!v.ok) return Response.json({ error: 'inválido', detalhe: v.motivo }, { status: 400 });
     await mostrarNoFinder(v.path);
     return Response.json({ ok: true });
   }
@@ -60,7 +60,7 @@ export async function POST(req) {
   if (acao === 'abrir-ajustes') { await abrirAjustesPrivacidade(); return Response.json({ ok: true }); }
   if (acao === 'mostrar-app') return Response.json({ ok: await mostrarApp() });
 
-  return Response.json({ error: 'Acao desconhecida.' }, { status: 400 });
+  return Response.json({ error: 'Ação desconhecida.' }, { status: 400 });
 }
 
 async function registrar(action, r) {

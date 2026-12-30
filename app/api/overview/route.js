@@ -12,7 +12,8 @@ function parseDf(out) {
 }
 
 function parseVmStat(out) {
-  const page = 4096;
+  // 16 KB nos chips da Apple, 4 KB nos Intel: o vm_stat diz qual
+  const page = Number(out.match(/page size of (\d+)/)?.[1]) || 4096;
   const m = {};
   for (const line of out.split('\n')) {
     const mt = line.match(/^(.+?):\s+(\d+)\.?$/);

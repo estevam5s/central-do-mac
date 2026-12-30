@@ -40,7 +40,7 @@ export default function Apagar({ alvos, aberto, aoFechar, aoConcluir, titulo = '
     avisar({
       tipo: falhas && !ok ? 'erro' : 'exclusao',
       titulo: ok ? `${ok} item(ns) ${modo === 'trash' ? 'na Lixeira' : 'removidos'}` : 'Nada foi removido',
-      texto: ok ? `${bytes(r.liberado)} liberados${falhas ? ` · ${falhas} recusado(s)` : ''}` : 'Tudo foi bloqueado pelas protecoes.',
+      texto: ok ? `${bytes(r.liberado)} liberados${falhas ? ` · ${falhas} recusado(s)` : ''}` : 'Tudo foi bloqueado pelas proteções.',
       duracao: 7000,
     });
   };
@@ -69,7 +69,7 @@ export default function Apagar({ alvos, aberto, aoFechar, aoConcluir, titulo = '
                 Apagar em definitivo
               </button>
               <span className="mini dim">
-                {modo === 'trash' ? 'Reversivel: da para restaurar pelo Finder.' : 'Sem volta. Nao passa pela Lixeira.'}
+                {modo === 'trash' ? 'Reversível: dá para restaurar pelo Finder.' : 'Sem volta. Não passa pela Lixeira.'}
               </span>
             </div>
 
@@ -85,14 +85,14 @@ export default function Apagar({ alvos, aberto, aoFechar, aoConcluir, titulo = '
 
                 {sensiveis.length > 0 && (
                   <div className="note perigo" style={{ marginBottom: 12 }}>
-                    <strong><TriangleAlert size={13} style={{ verticalAlign: -2 }} /> {sensiveis.length} item(ns) com indicio de dado unico</strong> (repositorio git, .env, credencial).
+                    <strong><TriangleAlert size={13} style={{ verticalAlign: -2 }} /> {sensiveis.length} item(ns) com indício de dado único</strong> (repositório git, .env, credencial).
                     Confira um por um antes de seguir.
                   </div>
                 )}
 
                 {bloqueados.length > 0 && (
                   <div className="note" style={{ marginBottom: 12 }}>
-                    <strong><ShieldAlert size={13} style={{ verticalAlign: -2 }} /> Recusados pelas protecoes:</strong>
+                    <strong><ShieldAlert size={13} style={{ verticalAlign: -2 }} /> Recusados pelas proteções:</strong>
                     <ul style={{ margin: '6px 0 0', paddingLeft: 18 }}>
                       {bloqueados.slice(0, 6).map((b) => (
                         <li key={b.path} className="path">{b.path} <span className="dim">— {b.detalhe}</span></li>
@@ -107,7 +107,7 @@ export default function Apagar({ alvos, aberto, aoFechar, aoConcluir, titulo = '
                     <tbody>
                       {liberaveis.map((r) => (
                         <tr key={r.path}>
-                          <td className="path">{r.sensitive && <span className="tag alto" style={{ marginRight: 6 }}>sensivel</span>}{r.path}</td>
+                          <td className="path">{r.sensitive && <span className="tag alto" style={{ marginRight: 6 }}>sensível</span>}{r.path}</td>
                           <td className="num">{bytes(r.size)}</td>
                         </tr>
                       ))}
@@ -126,7 +126,7 @@ export default function Apagar({ alvos, aberto, aoFechar, aoConcluir, titulo = '
                 )}
 
                 <input
-                  type="text" placeholder="Motivo (opcional, vai para o historico)"
+                  type="text" placeholder="Motivo (opcional, vai para o histórico)"
                   value={motivo} onChange={(e) => setMotivo(e.target.value)}
                   style={{ marginBottom: 12 }}
                 />
@@ -157,8 +157,8 @@ export default function Apagar({ alvos, aberto, aoFechar, aoConcluir, titulo = '
         {res && (
           <>
             <div className="note" style={{ marginBottom: 14 }}>
-              <strong><Check size={13} style={{ verticalAlign: -2 }} className="ok" /> Concluido.</strong> {bytes(res.liberado)} liberados
-              {modo === 'trash' ? ' (estao na Lixeira, ainda ocupando espaco ate voce esvaziar).' : ' em definitivo.'}
+              <strong><Check size={13} style={{ verticalAlign: -2 }} className="ok" /> Concluído.</strong> {bytes(res.liberado)} liberados
+              {modo === 'trash' ? ' (estão na Lixeira, ainda ocupando espaço até você esvaziar).' : ' em definitivo.'}
             </div>
             <div className="scrollbox">
               <table>

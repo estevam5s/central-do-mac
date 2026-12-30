@@ -30,15 +30,15 @@ export async function GET(req) {
 
 export async function POST(req) {
   let body;
-  try { body = await req.json(); } catch { return Response.json({ error: 'JSON invalido.' }, { status: 400 }); }
+  try { body = await req.json(); } catch { return Response.json({ error: 'JSON inválido.' }, { status: 400 }); }
 
   if (body.acao === 'rodar') {
     const r = await ciclo({ origem: 'manual', forcar: true });
-    if (r.ocupado) return Response.json({ error: 'ocupado', detalhe: 'O agente ja esta no meio de uma rodada.' }, { status: 409 });
+    if (r.ocupado) return Response.json({ error: 'ocupado', detalhe: 'O agente já está no meio de uma rodada.' }, { status: 409 });
     return Response.json({ eventos: r.eventos });
   }
   if (body.acao === 'executar') {
-    if (body.confirmado !== true) return Response.json({ error: 'Confirmacao ausente.' }, { status: 400 });
+    if (body.confirmado !== true) return Response.json({ error: 'Confirmação ausente.' }, { status: 400 });
     const r = await executarRegra(String(body.regra || ''));
     return r.error ? Response.json({ error: r.error }, { status: 404 }) : Response.json(r);
   }

@@ -36,9 +36,9 @@ export default function AvisoVersao() {
     <div className="aviso-versao">
       <Sparkles size={15} style={{ color: 'var(--accent)', flex: '0 0 15px' }} />
       <div style={{ flex: 1, minWidth: 0 }}>
-        <div className="name" style={{ fontSize: 12.5 }}>Versao nova disponivel</div>
+        <div className="name" style={{ fontSize: 12.5 }}>Versão nova disponível</div>
         <div className="mini dim">
-          voce esta na {BUILD.versao} · o servidor ja tem a {novo.versao}
+          você está na {BUILD.versao} · o servidor já tem a {novo.versao}
           {novo.commit ? ` (${novo.commit})` : ''}
         </div>
       </div>

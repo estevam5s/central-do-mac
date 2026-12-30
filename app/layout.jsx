@@ -7,7 +7,7 @@ import RegistrarSW from '@/components/RegistrarSW';
 
 export const metadata = {
   title: 'Central do Mac',
-  description: 'Painel de inspecao, limpeza e controle do seu Mac. A interface pode vir da nuvem, os dados vem sempre da sua maquina.',
+  description: 'Painel de inspeção, limpeza e controle do seu Mac. A interface pode vir da nuvem, os dados vêm sempre da sua maquina.',
   manifest: '/manifest.webmanifest',
   applicationName: 'Central do Mac',
   appleWebApp: { capable: true, title: 'Central do Mac', statusBarStyle: 'black-translucent' },
@@ -18,7 +18,7 @@ export const metadata = {
 };
 
 export const viewport = {
-  themeColor: '#0b0c0f',
+  themeColor: '#0c0d10',
   width: 'device-width',
   initialScale: 1,
   viewportFit: 'cover',

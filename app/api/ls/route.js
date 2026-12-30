@@ -13,7 +13,7 @@ export async function GET(req) {
   try {
     names = await fs.readdir(chk.path);
   } catch (e) {
-    return Response.json({ error: `Nao consegui ler: ${e.code || e.message}` }, { status: 400 });
+    return Response.json({ error: `Não consegui ler: ${e.code || e.message}` }, { status: 400 });
   }
 
   const entries = await Promise.all(names.map(async (name) => {

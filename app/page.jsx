@@ -11,6 +11,8 @@ import {
 import { api } from '@/lib/cliente';
 import { bytes, Bar, Carregando, Cabecalho } from '@/components/ui';
 import Encerrar from '@/components/Encerrar';
+import { Bloco, Heroi, Leque, Linha, Mais, Medidor, Partes } from '@/components/Bento';
+import { contar, montarAlertas } from '@/lib/alertas';
 
 const AGORA = { hour: '2-digit', minute: '2-digit', second: '2-digit' };
 
@@ -18,6 +20,9 @@ export default function Visao() {
   const [d, setD] = useState(null);
   const [carregando, setCarregando] = useState(true);
   const [hist, setHist] = useState([]);
+  // as leituras recentes sobrevivem a troca de tela dentro da mesma aba
+  useEffect(() => { try { const v = JSON.parse(sessionStorage.getItem('mac-hist')) || []; if (v.length && Date.now() - v[v.length - 1].quando < 60000) setHist((h) => [...v, ...h].slice(-60)); } catch {} }, []);
+  useEffect(() => { if (hist.length) try { sessionStorage.setItem('mac-hist', JSON.stringify(hist)); } catch {} }, [hist]);
   const [sel, setSel] = useState([]);
   const [dialogo, setDialogo] = useState(false);
   const [atualizado, setAtualizado] = useState(null);
@@ -57,7 +62,7 @@ export default function Visao() {
       ]);
       const a = pega(apps), i = pega(init), v = pega(ativ), h = pega(hist), l = pega(limp), b = pega(bat);
       setExtra({
-        portas: pega(portas), proc: pega(proc),
+        portas: pega(portas), proc: pega(proc), bruto: { bateria: b, portas: pega(portas), inicio: i, vps: pega(vps), limpeza: l?.itens?.reduce((s2, x) => s2 + x.size, 0) },
         bat: b?.bateria, dicas: b?.dicas?.filter((x) => x.peso !== 'bom').length || 0,
         apps: a ? { n: a.apps.length, total: a.total } : null,
         init: i?.naoApple, conexoes: v?.conexoes?.length,
@@ -69,57 +74,53 @@ export default function Visao() {
     })();
   }, []);
 
-  if (!d) return <><Cabecalho titulo="Visao geral" sub="Estado do MacBook agora." /><Carregando /></>;
+  const [contagem, setContagem] = useState(0);
+  useEffect(() => { if (d && extra) setContagem(contar(montarAlertas({ geral: d, ...extra.bruto }))); }, [d, extra]);
+
+  if (!d) return <><Cabecalho titulo="Visão geral" sub="Estado do MacBook agora." /><Carregando /></>;
 
   const usoDisco = d.disk.usedBytes / (d.disk.usedBytes + d.disk.availBytes || 1);
   const m = d.memory;
   const memUsada = m.ativa + m.wired + m.comprimida;
   const cpuUso = d.cpuDetalhe ? 100 - d.cpuDetalhe.idle : d.loadavg[0] / d.cpus * 100;
+  const nAlertas = extra ? contagem : 0;
   const pressao = (m.comprimida + (d.swap?.usado || 0)) / d.totalMem;
 
   return (
     <div className="fade">
-      <Cabecalho
-        titulo="Visao geral"
-        sub={`${d.host} · macOS ${d.macos} (${d.build}) · ${d.cpuModel} · ${d.cpus} nucleos · usuario ${d.usuario}`}
-        acao={
-          <div className="row">
-            <span className="mini dim">{atualizado && `atualizado ${atualizado.toLocaleTimeString('pt-BR', AGORA)}`}</span>
-            <button className="btn" onClick={carregar} disabled={carregando}>
-              {carregando ? <span className="spin" /> : <RefreshCw size={14} />} Atualizar
-            </button>
-          </div>
-        }
-      />
-
-      {/* ---- quatro numeros principais ---- */}
-      <div className="grid g4">
-        <Painel
-          icone={Cpu} rotulo="CPU"
-          valor={`${cpuUso.toFixed(0)}%`}
-          sub={d.cpuDetalhe ? `${d.cpuDetalhe.user.toFixed(0)}% seu · ${d.cpuDetalhe.sys.toFixed(0)}% sistema` : `load ${d.loadavg[0].toFixed(2)}`}
-          frac={cpuUso / 100} serie={hist.map((h) => h.cpu)}
+      <div className="bento">
+        <Heroi
+          nome={d.usuario} frase={`${(d.host || '').replace(/\.local$/, '')}, macOS ${d.macos}, ${d.cpuModel}`}
+          rotulo="Processador agora" valor={cpuUso} sufixo="%" boa={cpuUso < 60}
+          nota={d.cpuDetalhe ? `${d.cpuDetalhe.user.toFixed(0)}% seu, ${d.cpuDetalhe.sys.toFixed(0)}% do sistema` : `carga ${d.loadavg[0].toFixed(2)}`}
+          serie={hist.map((h) => ({ v: h.cpu, quando: new Date(h.quando).toLocaleTimeString('pt-BR', AGORA) }))} legenda="30 leituras, uma a cada 5 s"
+          acoes={<>
+            <button className="btn" onClick={carregar} disabled={carregando}>{carregando ? <span className="spin" /> : <RefreshCw size={14} />} Atualizar</button>
+            <Link className="btn" href="/processos"><Cpu size={14} /> Processos</Link>
+            <span className="mini dim">{atualizado && atualizado.toLocaleTimeString('pt-BR', AGORA)}</span>
+          </>}
         />
-        <Painel
-          icone={MemoryStick} rotulo="Memoria"
-          valor={bytes(memUsada)}
-          sub={`de ${bytes(d.totalMem)} · ${((memUsada / d.totalMem) * 100).toFixed(0)}%`}
-          frac={memUsada / d.totalMem} serie={hist.map((h) => h.mem)}
-        />
-        <Painel
-          icone={HardDrive} rotulo="Disco"
-          valor={d.disk.capacity}
-          sub={`${bytes(d.disk.availBytes)} livres de ${bytes(d.disk.usedBytes + d.disk.availBytes)}`}
-          frac={usoDisco}
-          cor={usoDisco > 0.9 ? 'var(--danger)' : usoDisco > 0.75 ? 'var(--warn)' : 'var(--accent)'}
-        />
-        <Painel
-          icone={Gauge} rotulo="Pressao de memoria"
-          valor={pressao > 0.2 ? 'Alta' : pressao > 0.08 ? 'Media' : 'Baixa'}
-          sub={`${bytes(m.comprimida)} comprimida${d.swap?.usado ? ` · ${bytes(d.swap.usado)} em swap` : ' · sem swap'}`}
-          frac={Math.min(1, pressao * 4)}
-          cor={pressao > 0.2 ? 'var(--danger)' : pressao > 0.08 ? 'var(--warn)' : 'var(--ok)'}
-        />
+        <Leque titulo="Onde estão as coisas" acao={<Mais href="/armazenamento">Abrir</Mais>} itens={[
+          { nome: 'Disco', curto: d.disk.capacity, valor: bytes(d.disk.availBytes), detalhe: `livres de ${bytes(d.disk.usedBytes + d.disk.availBytes)}`, href: '/armazenamento' },
+          { nome: 'Programas', curto: extra?.apps ? `${extra.apps.n}` : '...', valor: extra?.apps ? bytes(extra.apps.total) : '...', detalhe: extra?.apps ? `${extra.apps.n} instalados` : 'contando', href: '/programas' },
+          { nome: 'Backup na VPS', curto: extra?.vps?.pronto ? `${extra.vps.backups}` : 'desligado', valor: extra?.vps?.pronto ? bytes(extra.vps.livre) : 'Configurar', detalhe: extra?.vps?.pronto ? `livres, ${extra.vps.backups} cópias lá` : 'nenhuma pasta enviada', href: '/backup' },
+        ].reverse()} />
+        <Medidor titulo="Quanto já foi" medidas={[
+          { id: 'mem', nome: 'Memória', parte: memUsada / d.totalMem, valor: bytes(memUsada), texto: `de ${bytes(d.totalMem)}` },
+          { id: 'disco', nome: 'Disco', parte: usoDisco, valor: d.disk.capacity, texto: `${bytes(d.disk.availBytes)} livres` },
+          { id: 'press', nome: 'Pressão', parte: Math.min(1, pressao * 2.5), valor: pressao > 0.3 ? 'Alta' : pressao > 0.12 ? 'Média' : 'Baixa', texto: `${bytes(m.comprimida)} comprimidos${d.swap?.usado ? `, ${bytes(d.swap.usado)} em swap` : ''}` },
+        ]} />
+        <Linha titulo="Processador e memória" serie={hist} fmt={(v) => `${v.toFixed(0)}%`} periodos={[[12, '1 min'], [36, '3 min'], [60, '5 min']]}
+          a={{ k: 'cpu', nome: 'Processador', cor: 'var(--accent)', max: 100 }} b={{ k: 'mem', nome: 'Memória', cor: 'var(--lilas)' }} />
+        <Partes titulo="Memória, por tipo" total={bytes(memUsada)} fmt={bytes} itens={[
+          { nome: 'Ativa', valor: m.ativa, cor: 'var(--accent)' }, { nome: 'Do núcleo', valor: m.wired, cor: 'var(--lilas)' },
+          { nome: 'Comprimida', valor: m.comprimida, cor: '#c9713a' }, { nome: 'Inativa', valor: m.inativa, cor: '#4a4f5a' }, { nome: 'Livre', valor: m.livre, cor: '#2b2e36' },
+        ]} />
+        {nAlertas > 0
+          ? <Bloco titulo="Alertas" valor={nAlertas} texto={nAlertas > 1 ? 'pontos pedindo atenção' : 'ponto pedindo atenção'} href="/alertas" chamada="Resolver" />
+          : <Bloco titulo="Limpeza" valor={extra?.limpeza ? bytes(extra.limpeza) : 'Medindo'} texto="em caches que se refazem" href="/limpeza" chamada="Abrir" />}
+        <Bloco tom="b" titulo="Portas em escuta" valor={d.portasAbertas} texto={extra?.portas ? `${extra.portas.expostas} visíveis na rede` : 'contando as expostas'} href="/portas" chamada="Conferir" />
+        <Bloco tom="c" titulo="Processos" valor={extra?.proc?.total ?? '...'} texto={extra?.proc ? `${extra.proc.meus} seus` : 'lendo a tabela'} href="/processos" chamada="Ver lista" />
       </div>
 
       {/* ---- saude do Mac ---- */}
@@ -132,34 +133,32 @@ export default function Visao() {
           <span className="mini dim">valores ao vivo</span>
         </div>
         <div className="atalhos">
-          <Atalho href="/portas" icone={Radio} titulo="Portas em escuta" valor={d.portasAbertas}
-            nota={extra?.portas ? `${extra.portas.expostas} expostas na rede` : 'quem ouve em cada porta'} />
-          <Atalho href="/processos" icone={Cpu} titulo="Processos" valor={extra?.proc?.total ?? '--'}
-            nota={extra?.proc ? `${extra.proc.meus} seus` : 'encerrar com seguranca'} />
-          <Atalho href="/armazenamento" icone={HardDrive} titulo="Espaco usado" valor={bytes(d.disk.usedBytes)}
+          <Atalho href="/armazenamento" icone={HardDrive} titulo="Espaço usado" valor={bytes(d.disk.usedBytes)}
             nota={`${bytes(d.disk.availBytes)} livres`} />
           <Atalho href="/limpeza" icone={Sparkles} titulo="Limpeza" valor={extra?.limpeza ? bytes(extra.limpeza) : 'varrer'}
-            nota="caches regeneraveis" />
+            nota="caches regeneráveis" />
+          <Atalho href="/rede" icone={Network} titulo="Rede" valor={`${bytes(hist[hist.length - 1]?.taxaEntrada || 0)}/s`}
+            nota="chegando agora" />
           <Atalho href="/bateria" icone={BatteryIcon} titulo="Bateria" valor={extra?.bat ? `${extra.bat.saude}%` : '--'}
-            nota={extra?.bat ? `${extra.bat.ciclos} ciclos` : 'saude e ciclos'}
+            nota={extra?.bat ? `${extra.bat.ciclos} ciclos` : 'saúde e ciclos'}
             alerta={extra?.dicas > 0 ? `${extra.dicas} dica${extra.dicas > 1 ? 's' : ''}` : null} />
           <Atalho href="/programas" icone={Package} titulo="Programas" valor={extra?.apps?.n ?? '--'}
             nota={extra?.apps ? bytes(extra.apps.total) : 'desinstalar por completo'} />
-          <Atalho href="/inicializacao" icone={Rocket} titulo="Inicializacao" valor={extra?.init ?? '--'}
+          <Atalho href="/inicializacao" icone={Rocket} titulo="Inicialização" valor={extra?.init ?? '--'}
             nota="agentes de terceiros" />
           <Atalho href="/grandes" icone={Files} titulo="Maiores arquivos" valor="caçar"
             nota="inclusive ocultos" />
           <Atalho href="/explorador" icone={FolderTree} titulo="Explorador" valor="navegar"
-            nota="apagar com simulacao" />
+            nota="apagar com simulação" />
           <Atalho href="/atividade" icone={Activity} titulo="Atividade" valor={extra?.conexoes ?? '--'}
-            nota="conexoes de saida" />
+            nota="conexões de saída" />
           <Atalho href="/sistema" icone={Info} titulo="Sistema" valor="tudo"
             nota="25 categorias de hardware" />
-          <Atalho href="/historico" icone={ScrollText} titulo="Historico" valor={extra?.eventos ?? '--'}
+          <Atalho href="/historico" icone={ScrollText} titulo="Histórico" valor={extra?.eventos ?? '--'}
             nota="tudo que o painel fez" />
           <Atalho href="/backup" icone={Server} titulo="Backup na VPS" valor={extra?.vps?.pronto ? bytes(extra.vps.livre) : 'configurar'}
-            nota={extra?.vps?.pronto ? `${extra.vps.backups} backups la` : 'enviar para o servidor'} />
-          <Atalho href="/posinstall" icone={PackagePlus} titulo="Pos-instalacao" valor="gerar"
+            nota={extra?.vps?.pronto ? `${extra.vps.backups} backups lá` : 'enviar para o servidor'} />
+          <Atalho href="/posinstall" icone={PackagePlus} titulo="Pós-instalação" valor="gerar"
             nota="reconstruir num Mac novo" />
         </div>
       </div>
@@ -179,7 +178,7 @@ export default function Visao() {
         </div>
         <div className="tw">
           <table>
-            <thead><tr><th style={{ width: 30 }} /><th>Processo</th><th className="num">PID</th><th className="num">CPU</th><th style={{ width: 100 }} /><th className="num">Memoria</th></tr></thead>
+            <thead><tr><th style={{ width: 30 }} /><th>Processo</th><th className="num">PID</th><th className="num">CPU</th><th style={{ width: 100 }} /><th className="num">Memória</th></tr></thead>
             <tbody>
               {d.processes.map((p) => (
                 <tr key={p.pid}>
@@ -199,32 +198,13 @@ export default function Visao() {
         </div>
       </div>
 
-      <div className="grid g2">
-        <div className="card">
-          <div className="card-h"><span className="card-t"><MemoryStick size={15} /> Reparticao da memoria</span></div>
-          <Rosca
-            centro={`${((memUsada / d.totalMem) * 100).toFixed(0)}%`} sub="em uso"
-            fatias={[
-              { nome: 'Ativa', valor: m.ativa, cor: '#e08a4c', rotulo: bytes(m.ativa) },
-              { nome: 'Wired (nucleo)', valor: m.wired, cor: '#c9713a', rotulo: bytes(m.wired) },
-              { nome: 'Comprimida', valor: m.comprimida, cor: '#8f5a33', rotulo: bytes(m.comprimida) },
-              { nome: 'Inativa', valor: m.inativa, cor: '#3d434c', rotulo: bytes(m.inativa) },
-              { nome: 'Livre', valor: m.livre, cor: '#22262d', rotulo: bytes(m.livre) },
-            ]}
-          />
-          {d.swap?.total > 0 && (
-            <div className="note" style={{ marginTop: 12 }}>
-              <strong>{bytes(d.swap.usado)}</strong> em swap de {bytes(d.swap.total)}. Swap e disco fazendo papel de RAM.
-            </div>
-          )}
-        </div>
-
+      <div className="grid g3">
         <div className="card">
           <div className="card-h"><span className="card-t"><HardDrive size={15} /> Volume de dados</span></div>
           <Rosca
             centro={d.disk.capacity} sub="ocupado"
             fatias={[
-              { nome: 'Usado', valor: d.disk.usedBytes, cor: usoDisco > 0.9 ? '#e0565b' : usoDisco > 0.75 ? '#d9a441' : '#e08a4c', rotulo: d.disk.used },
+              { nome: 'Usado', valor: d.disk.usedBytes, cor: usoDisco > 0.9 ? '#e0565b' : usoDisco > 0.75 ? '#d9a441' : '#f0a35e', rotulo: d.disk.used },
               { nome: 'Livre', valor: d.disk.availBytes, cor: '#2a2f36', rotulo: d.disk.avail },
             ]}
           />
@@ -236,13 +216,10 @@ export default function Visao() {
             </tbody>
           </table>
         </div>
-      </div>
 
-      {/* ---- rede ao vivo e nucleos ---- */}
-      <div className="grid g2">
         <div className="card">
           <div className="card-h">
-            <span className="card-t"><Network size={15} /> Trafego de rede ao vivo</span>
+            <span className="card-t"><Network size={15} /> Tráfego de rede ao vivo</span>
             <span className="mini dim">
               ↓ {bytes(hist[hist.length - 1]?.taxaEntrada || 0)}/s · ↑ {bytes(hist[hist.length - 1]?.taxaSaida || 0)}/s
             </span>
@@ -252,15 +229,15 @@ export default function Visao() {
             cima={hist.map((h) => h.taxaSaida || 0)}
           />
           <div className="row" style={{ marginTop: 10, gap: 22 }}>
-            <span className="mini"><span className="rosca-cor" style={{ background: '#e08a4c', display: 'inline-block', marginRight: 6 }} />recebido · {bytes(d.trafego?.entrada || 0)} desde o boot</span>
-            <span className="mini"><span className="rosca-cor" style={{ background: '#5b8fb9', display: 'inline-block', marginRight: 6 }} />enviado · {bytes(d.trafego?.saida || 0)}</span>
+            <span className="mini"><span className="rosca-cor" style={{ background: '#f0a35e', display: 'inline-block', marginRight: 6 }} />recebido · {bytes(d.trafego?.entrada || 0)} desde o boot</span>
+            <span className="mini"><span className="rosca-cor" style={{ background: '#b9a5f0', display: 'inline-block', marginRight: 6 }} />enviado · {bytes(d.trafego?.saida || 0)}</span>
           </div>
         </div>
 
         <div className="card">
           <div className="card-h">
-            <span className="card-t"><Boxes size={15} /> Carga por nucleo</span>
-            <span className="mini dim">{d.cpus} nucleos · {d.cpuModel}</span>
+            <span className="card-t"><Boxes size={15} /> Carga por núcleo</span>
+            <span className="mini dim">{d.cpus} núcleos · {d.cpuModel}</span>
           </div>
           <Nucleos total={d.cpus} carga={cpuUso} load={d.loadavg} />
           <div className="row" style={{ marginTop: 12, gap: 20 }}>
@@ -276,7 +253,7 @@ export default function Visao() {
 
       <div className="grid g3">
         <div className="card">
-          <div className="card-h"><span className="card-t"><Clock size={15} /> Sessao</span></div>
+          <div className="card-h"><span className="card-t"><Clock size={15} /> Sessão</span></div>
           <pre className="code" style={{ fontSize: 11.5 }}>{d.uptime}</pre>
           <div className="mini dim" style={{ marginTop: 8 }}>Node {d.node}</div>
         </div>
@@ -324,11 +301,11 @@ function Saude({ d, extra }) {
 
   const eixos = [
     { nome: 'Disco', valor: usoDisco, ideal: 0.7, limite: 0.92, texto: `${(usoDisco * 100).toFixed(0)}% ocupado`, rota: '/limpeza' },
-    { nome: 'Memoria', valor: pressao, ideal: 0.08, limite: 0.30, texto: `pressao ${(pressao * 100).toFixed(0)}%`, rota: '/processos' },
+    { nome: 'Memória', valor: pressao, ideal: 0.08, limite: 0.30, texto: `pressão ${(pressao * 100).toFixed(0)}%`, rota: '/processos' },
     { nome: 'CPU', valor: cpuUso / 100, ideal: 0.35, limite: 0.90, texto: `${cpuUso.toFixed(0)}% em uso`, rota: '/processos' },
     { nome: 'Bateria', valor: bat ? 1 - (bat.saude || 100) / 100 : 0, ideal: 0.10, limite: 0.25,
-      texto: bat ? `saude ${bat.saude}% · ${bat.ciclos} ciclos` : 'lendo...', rota: '/bateria' },
-    { nome: 'Termico', valor: d.termico ? 1 - Number(d.termico) / 100 : 0, ideal: 0, limite: 0.3,
+      texto: bat ? `saúde ${bat.saude}% · ${bat.ciclos} ciclos` : 'lendo...', rota: '/bateria' },
+    { nome: 'Térmico', valor: d.termico ? 1 - Number(d.termico) / 100 : 0, ideal: 0, limite: 0.3,
       texto: d.termico && Number(d.termico) < 100 ? `limitada a ${d.termico}%` : 'sem limite', rota: '/processos' },
   ];
 
@@ -339,13 +316,13 @@ function Saude({ d, extra }) {
   });
   const nota = Math.round(notas.reduce((a, b) => a + b, 0) / notas.length);
   const cor = nota >= 85 ? 'var(--ok)' : nota >= 60 ? 'var(--warn)' : 'var(--danger)';
-  const rotulo = nota >= 85 ? 'Saudavel' : nota >= 60 ? 'Aceitavel' : 'Precisa de atencao';
+  const rotulo = nota >= 85 ? 'Saudavel' : nota >= 60 ? 'Aceitável' : 'Precisa de atenção';
   const pendentes = (extra?.dicasLista || []).filter((x) => x.peso === 'alto' || x.peso === 'medio');
 
   return (
     <div className="card">
       <div className="card-h">
-        <span className="card-t"><HeartPulse size={15} /> Saude do Mac</span>
+        <span className="card-t"><HeartPulse size={15} /> Saúde do Mac</span>
         <Link className="btn sm ghost" href="/bateria">detalhes e dicas <ChevronRight size={13} /></Link>
       </div>
       <div className="saude">
@@ -361,7 +338,7 @@ function Saude({ d, extra }) {
           <div>
             <div style={{ fontSize: 15, fontWeight: 600, color: cor }}>{rotulo}</div>
             <div className="mini dim" style={{ marginTop: 2 }}>
-              {pendentes.length ? `${pendentes.length} ponto${pendentes.length > 1 ? 's' : ''} de atencao` : 'nenhum alerta ativo'}
+              {pendentes.length ? `${pendentes.length} ponto${pendentes.length > 1 ? 's' : ''} de atenção` : 'nenhum alerta ativo'}
             </div>
           </div>
         </div>
@@ -398,58 +375,6 @@ function Saude({ d, extra }) {
   );
 }
 
-function Painel({ icone: I, rotulo, valor, sub, frac, cor, serie }) {
-  return (
-    <div className="stat">
-      <div className="spread" style={{ alignItems: 'flex-start' }}>
-        <div>
-          <div className="stat-k">{rotulo}</div>
-          <div className="stat-v">{valor}</div>
-        </div>
-        <I size={15} style={{ color: 'var(--dim)', marginTop: 2 }} />
-      </div>
-      <div className="stat-s">{sub}</div>
-      <div style={{ marginTop: 10 }}><Bar frac={frac} cor={cor} /></div>
-      {serie && serie.length > 3 && <Faixa serie={serie} cor={cor} />}
-    </div>
-  );
-}
-
-/** Area preenchida com gradiente, curva suavizada e ponto vivo na ponta. */
-function Faixa({ serie, cor }) {
-  const w = 100, h = 28;
-  const max = Math.max(20, ...serie);
-  const id = useRef(`g${Math.random().toString(36).slice(2, 8)}`).current;
-  const pts = serie.map((v, i) => [(i / (serie.length - 1)) * w, h - (v / max) * h]);
-
-  // curva de Catmull-Rom convertida em bezier: linha suave, sem biblioteca
-  let d = `M ${pts[0][0]},${pts[0][1]}`;
-  for (let i = 0; i < pts.length - 1; i++) {
-    const p0 = pts[i - 1] || pts[i], p1 = pts[i], p2 = pts[i + 1], p3 = pts[i + 2] || p2;
-    d += ` C ${p1[0] + (p2[0] - p0[0]) / 6},${p1[1] + (p2[1] - p0[1]) / 6}`
-       + ` ${p2[0] - (p3[0] - p1[0]) / 6},${p2[1] - (p3[1] - p1[1]) / 6}`
-       + ` ${p2[0]},${p2[1]}`;
-  }
-  const fim = pts[pts.length - 1];
-  const c = cor || 'var(--accent)';
-
-  return (
-    <svg viewBox={`0 0 ${w} ${h}`} preserveAspectRatio="none" style={{ width: '100%', height: 30, marginTop: 8, display: 'block', overflow: 'visible' }}>
-      <defs>
-        <linearGradient id={id} x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stopColor={c} stopOpacity="0.35" />
-          <stop offset="100%" stopColor={c} stopOpacity="0" />
-        </linearGradient>
-      </defs>
-      <path d={`${d} L ${w},${h} L 0,${h} Z`} fill={`url(#${id})`} />
-      <path d={d} fill="none" stroke={c} strokeWidth="1.5" vectorEffect="non-scaling-stroke" strokeLinejoin="round" />
-      <circle cx={fim[0]} cy={fim[1]} r="2" fill={c} vectorEffect="non-scaling-stroke">
-        <animate attributeName="r" values="2;3.4;2" dur="2s" repeatCount="indefinite" />
-      </circle>
-    </svg>
-  );
-}
-
 /** Duas areas espelhadas: recebido para baixo, enviado para cima. */
 function Espelho({ baixo, cima }) {
   const w = 100, h = 34, meio = h / 2;
@@ -477,19 +402,19 @@ function Espelho({ baixo, cima }) {
     <svg viewBox={`0 0 ${w} ${h}`} preserveAspectRatio="none" style={{ width: '100%', height: 96, display: 'block' }}>
       <defs>
         <linearGradient id={`${id}a`} x1="0" y1="1" x2="0" y2="0">
-          <stop offset="0%" stopColor="#e08a4c" stopOpacity="0" />
-          <stop offset="100%" stopColor="#e08a4c" stopOpacity="0.4" />
+          <stop offset="0%" stopColor="#f0a35e" stopOpacity="0" />
+          <stop offset="100%" stopColor="#f0a35e" stopOpacity="0.4" />
         </linearGradient>
         <linearGradient id={`${id}b`} x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stopColor="#5b8fb9" stopOpacity="0.4" />
-          <stop offset="100%" stopColor="#5b8fb9" stopOpacity="0" />
+          <stop offset="0%" stopColor="#b9a5f0" stopOpacity="0.4" />
+          <stop offset="100%" stopColor="#b9a5f0" stopOpacity="0" />
         </linearGradient>
       </defs>
       <line x1="0" y1={meio} x2={w} y2={meio} stroke="var(--line)" strokeWidth="0.4" />
       <path d={`${caminho(baixo, 'baixo')} L ${w},${meio} L 0,${meio} Z`} fill={`url(#${id}a)`} />
-      <path d={caminho(baixo, 'baixo')} fill="none" stroke="#e08a4c" strokeWidth="1.3" vectorEffect="non-scaling-stroke" />
+      <path d={caminho(baixo, 'baixo')} fill="none" stroke="#f0a35e" strokeWidth="1.3" vectorEffect="non-scaling-stroke" />
       <path d={`${caminho(cima, 'cima')} L ${w},${meio} L 0,${meio} Z`} fill={`url(#${id}b)`} />
-      <path d={caminho(cima, 'cima')} fill="none" stroke="#5b8fb9" strokeWidth="1.3" vectorEffect="non-scaling-stroke" />
+      <path d={caminho(cima, 'cima')} fill="none" stroke="#b9a5f0" strokeWidth="1.3" vectorEffect="non-scaling-stroke" />
     </svg>
   );
 }
@@ -502,7 +427,7 @@ function Nucleos({ total, carga, load }) {
       {Array.from({ length: total }, (_, i) => {
         const cheio = Math.max(0, Math.min(1, ocupados - i));
         return (
-          <div key={i} className="nucleo" title={`nucleo ${i + 1}`}>
+          <div key={i} className="nucleo" title={`núcleo ${i + 1}`}>
             <div className="nucleo-fundo">
               <i style={{
                 height: `${cheio * 100}%`,

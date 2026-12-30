@@ -15,7 +15,7 @@ const ORDENS = [
   ['nome', 'Nome'],
 ];
 
-const idade = (d) => (d === 0 ? 'hoje' : d === 1 ? 'ha 1 dia' : `ha ${d} dias`);
+const idade = (d) => (d === 0 ? 'hoje' : d === 1 ? 'há 1 dia' : `há ${d} dias`);
 
 export default function Lixeira() {
   const [d, setD] = useState(null);
@@ -48,9 +48,9 @@ export default function Lixeira() {
     api('/api/lixeira?modo=finder')
       .then(setFinder)
       .catch((e) => avisar({
-        tipo: 'erro', titulo: 'O Finder nao respondeu',
+        tipo: 'erro', titulo: 'O Finder não respondeu',
         texto: e.detalhe === 'automacao-negada'
-          ? 'Permissao de Automacao negada. Libere em Ajustes > Privacidade > Automacao.'
+          ? 'Permissão de Automação negada. Libere em Ajustes > Privacidade > Automação.'
           : e.detalhe,
         duracao: 9000,
       }))
@@ -76,7 +76,7 @@ export default function Lixeira() {
   const todosVisiveis = visiveis.length > 0 && visiveis.every((i) => sel.includes(i.path));
   const antigos30 = itens.filter((i) => i.dias > 30);
 
-  if (!d && carregando) return <><Cabecalho titulo="Lixeira" sub="Analise e exclusao definitiva do que esta na Lixeira." /><Carregando texto="Medindo a Lixeira..." /></>;
+  if (!d && carregando) return <><Cabecalho titulo="Lixeira" sub="Análise e exclusão definitiva do que está na Lixeira." /><Carregando texto="Medindo a Lixeira..." /></>;
 
   const r = d?.resumo;
   const externos = (d?.locais || []).filter((l) => !l.interno);
@@ -85,7 +85,7 @@ export default function Lixeira() {
     <div className="fade">
       <Cabecalho
         titulo="Lixeira"
-        sub="O que esta na Lixeira, quanto ocupa, de que tipo e ha quanto tempo. Aqui a exclusao e definitiva: nao ha uma segunda Lixeira."
+        sub="O que está na Lixeira, quanto ocupa, de que tipo e há quanto tempo. Aqui a exclusão é definitiva: não há uma segunda Lixeira."
         acao={
           <div className="row">
             <button className="btn" onClick={() => acao({ acao: 'abrir-finder' })}><FolderOpen size={14} /> Abrir no Finder</button>
@@ -109,7 +109,7 @@ export default function Lixeira() {
             <div className="stat">
               <div className="stat-k">Ocupando</div>
               <div className="stat-v contador">{bytes(r.tamanho)}</div>
-              <div className="stat-s">{externos.length ? `em ${d.locais.filter((l) => l.acesso).length} lixeiras` : 'espaco preso ate esvaziar'}</div>
+              <div className="stat-s">{externos.length ? `em ${d.locais.filter((l) => l.acesso).length} lixeiras` : 'espaço preso até esvaziar'}</div>
             </div>
             <div className="stat">
               <div className="stat-k">Itens</div>
@@ -122,7 +122,7 @@ export default function Lixeira() {
               <div className="stat-s">na Lixeira (aproximado)</div>
             </div>
             <div className="stat">
-              <div className="stat-k">Ha mais de 30 dias</div>
+              <div className="stat-k">Há mais de 30 dias</div>
               <div className="stat-v" style={{ color: antigos30.length ? 'var(--warn)' : undefined }}>
                 {bytes(antigos30.reduce((s, i) => s + i.tamanho, 0))}
               </div>
@@ -142,7 +142,7 @@ export default function Lixeira() {
                 ))}
               </div>
               <div className="card" style={{ margin: 0 }}>
-                <div className="card-h"><span className="card-t"><Clock size={15} /> Ha quanto tempo esta la</span>
+                <div className="card-h"><span className="card-t"><Clock size={15} /> Há quanto tempo está lá</span>
                   {faixa && <button className="btn sm ghost" onClick={() => setFaixa('')}><X size={12} /> limpar filtro</button>}
                 </div>
                 {r.porIdade.map((g) => (
@@ -169,8 +169,8 @@ export default function Lixeira() {
 
           {r.comGit > 0 && (
             <div className="note perigo" style={{ marginBottom: 14 }}>
-              <strong><GitBranch size={13} style={{ verticalAlign: -2 }} /> {r.comGit} item(ns) contem um repositorio git.</strong>{' '}
-              Se o projeto nao estiver no GitHub, apagar aqui perde o historico de vez. Estao marcados na tabela.
+              <strong><GitBranch size={13} style={{ verticalAlign: -2 }} /> {r.comGit} item(ns) contêm um repositório git.</strong>{' '}
+              Se o projeto não estiver no GitHub, apagar aqui perde o histórico de vez. Estão marcados na tabela.
             </div>
           )}
 
@@ -195,7 +195,7 @@ export default function Lixeira() {
 
             <div className="row" style={{ marginBottom: 14 }}>
               <button className="btn sm" disabled={!antigos30.length} onClick={() => setDialogo({ tipo: 'antigos', dias: 30 })}>
-                <Clock size={12} /> Apagar o que esta la ha mais de 30 dias ({antigos30.length})
+                <Clock size={12} /> Apagar o que está lá há mais de 30 dias ({antigos30.length})
               </button>
               <button className="btn sm danger" disabled={!r.quantidade} onClick={() => setDialogo({ tipo: 'tudo' })}>
                 <Trash size={12} /> Esvaziar tudo
@@ -203,7 +203,7 @@ export default function Lixeira() {
             </div>
 
             {r.quantidade === 0 ? (
-              <div className="empty"><Check size={14} className="ok" style={{ verticalAlign: -2 }} /> A Lixeira esta vazia.</div>
+              <div className="empty"><Check size={14} className="ok" style={{ verticalAlign: -2 }} /> A Lixeira está vazia.</div>
             ) : (
               <div className="tw">
                 <table>
@@ -249,7 +249,7 @@ export default function Lixeira() {
               </div>
             )}
             <div className="mini dim" style={{ marginTop: 12 }}>
-              A data "na Lixeira" vem do horario em que o item foi movido (ctime) e pode adiantar se ele for alterado la dentro.
+              A data "na Lixeira" vem do horário em que o item foi movido (ctime) e pode adiantar se ele for alterado lá dentro.
             </div>
           </div>
         </>
@@ -280,10 +280,10 @@ function SemAcesso({ acao, finder, lendoFinder, lerFinder, esvaziarFinder }) {
   return (
     <>
       <div className="card" style={{ borderColor: 'rgba(217,164,65,.45)' }}>
-        <div className="card-h"><span className="card-t"><ShieldAlert size={15} style={{ color: 'var(--warn)' }} /> O macOS nao deixa o painel ler a Lixeira</span></div>
+        <div className="card-h"><span className="card-t"><ShieldAlert size={15} style={{ color: 'var(--warn)' }} /> O macOS não deixa o painel ler a Lixeira</span></div>
         <p className="mini muted" style={{ margin: '0 0 10px', lineHeight: 1.6 }}>
-          A pasta <code>~/.Trash</code> e protegida. Para analisar item a item e apagar so o que voce escolher, o servidor precisa de
-          <strong> Acesso Total ao Disco</strong>. Libere para o <strong>Central do Mac.app</strong> (se voce abre pelo app) ou para o
+          A pasta <code>~/.Trash</code> e protegida. Para analisar item a item e apagar só o que você escolher, o servidor precisa de
+          <strong> Acesso Total ao Disco</strong>. Libere para o <strong>Central do Mac.app</strong> (se você abre pelo app) ou para o
           Terminal onde roda <code>./iniciar.sh</code>, e depois reinicie o servidor.
         </p>
         <div className="row">
@@ -304,10 +304,10 @@ function SemAcesso({ acao, finder, lendoFinder, lerFinder, esvaziarFinder }) {
           </div>
         </div>
         <p className="mini dim" style={{ margin: '0 0 10px' }}>
-          O Finder consegue listar e esvaziar a Lixeira inteira, mas nao apaga item a item. Na primeira vez o macOS pede permissao de Automacao.
+          O Finder consegue listar e esvaziar a Lixeira inteira, mas não apaga item a item. Na primeira vez o macOS pede permissão de Automação.
         </p>
         {finder?.ok && (
-          finder.itens.length === 0 ? <div className="empty">A Lixeira esta vazia.</div> : (
+          finder.itens.length === 0 ? <div className="empty">A Lixeira está vazia.</div> : (
             <div className="tw">
               <table>
                 <thead><tr><th>Item</th><th>Tipo</th><th>Modificado</th><th className="num">Tamanho</th></tr></thead>
@@ -352,7 +352,7 @@ function Confirmar({ dialogo, aoFechar, aoConcluir }) {
     setOcupado(true);
     api('/api/lixeira', { method: 'POST', body: JSON.stringify(corpo(true)) })
       .then(setSim)
-      .catch((e) => avisar({ tipo: 'erro', titulo: 'Simulacao falhou', texto: e.detalhe }))
+      .catch((e) => avisar({ tipo: 'erro', titulo: 'Simulação falhou', texto: e.detalhe }))
       .finally(() => setOcupado(false));
   }, []);   // eslint-disable-line react-hooks/exhaustive-deps
 
@@ -376,13 +376,13 @@ function Confirmar({ dialogo, aoFechar, aoConcluir }) {
         duracao: 7000,
       });
     } catch (e) {
-      avisar({ tipo: 'erro', titulo: 'Nao consegui apagar', texto: e.detalhe });
+      avisar({ tipo: 'erro', titulo: 'Não consegui apagar', texto: e.detalhe });
     } finally { setOcupado(false); }
   };
 
   const titulo = {
     itens: `Apagar ${dialogo.paths?.length} item(ns) em definitivo`,
-    antigos: `Apagar o que esta na Lixeira ha mais de ${dialogo.dias} dias`,
+    antigos: `Apagar o que está na Lixeira há mais de ${dialogo.dias} dias`,
     tudo: 'Esvaziar a Lixeira',
     finder: 'Esvaziar a Lixeira pelo Finder',
   }[dialogo.tipo];
@@ -402,7 +402,7 @@ function Confirmar({ dialogo, aoFechar, aoConcluir }) {
         {!res && (
           <>
             <div className="note perigo" style={{ marginBottom: 14 }}>
-              <strong><TriangleAlert size={13} style={{ verticalAlign: -2 }} /> Sem volta.</strong> O que sai da Lixeira nao pode ser restaurado pelo Finder.
+              <strong><TriangleAlert size={13} style={{ verticalAlign: -2 }} /> Sem volta.</strong> O que sai da Lixeira não pode ser restaurado pelo Finder.
               {viaFinder && ' O Finder esvazia todas as lixeiras, inclusive de discos externos conectados.'}
             </div>
 
@@ -437,7 +437,7 @@ function Confirmar({ dialogo, aoFechar, aoConcluir }) {
               <>
                 <label className="row" style={{ gap: 8, marginBottom: 14, cursor: 'pointer' }}>
                   <input type="checkbox" checked={ok} onChange={(e) => setOk(e.target.checked)} />
-                  <span className="mini">{viaFinder ? 'Entendo que a Lixeira inteira sera apagada em definitivo.' : `Conferi a lista e quero apagar os ${alvos.length} itens em definitivo.`}</span>
+                  <span className="mini">{viaFinder ? 'Entendo que a Lixeira inteira será apagada em definitivo.' : `Conferi a lista e quero apagar os ${alvos.length} itens em definitivo.`}</span>
                 </label>
                 <div className="row">
                   <button className="btn danger" disabled={!ok || ocupado} onClick={executar}>
@@ -454,7 +454,7 @@ function Confirmar({ dialogo, aoFechar, aoConcluir }) {
         {res && (
           <>
             <div className="note" style={{ marginBottom: 14 }}>
-              <strong><Check size={13} style={{ verticalAlign: -2 }} className="ok" /> Concluido.</strong> {bytes(res.liberado)} liberados no disco.
+              <strong><Check size={13} style={{ verticalAlign: -2 }} className="ok" /> Concluído.</strong> {bytes(res.liberado)} liberados no disco.
             </div>
             <div className="scrollbox">
               <table>
