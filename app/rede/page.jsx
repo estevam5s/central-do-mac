@@ -3,6 +3,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { ArrowDown, ArrowUp, Globe, Pause, Play, ShieldAlert } from 'lucide-react';
 import { api } from '@/lib/cliente';
 import { bytes, Bar, Cabecalho, Carregando, Copiar } from '@/components/ui';
+import Velocidade from '@/components/Velocidade';
 import { Linha, Mais, Partes, Tile } from '@/components/Bento';
 
 const CORES = ['var(--accent)', 'var(--lilas)', '#7fb8a4', '#c9b27a', 'var(--panel-3)'];
@@ -57,6 +58,7 @@ export default function Rede() {
         <Tile titulo="Enviado desde que ligou"><ArrowUp size={20} style={{ color: 'var(--lilas)' }} /><strong className="tile-v">{bytes(geral?.trafego?.saida)}</strong><p>agora {bytes(u?.sobe)}/s</p></Tile>
         <Partes titulo="Quem está conectado" total={`${total} conexões`} itens={fatias.length ? fatias : [{ nome: ativ ? 'Nenhuma agora' : 'Lendo', valor: 1, cor: 'var(--panel-3)' }]} fmt={(v) => `${v} conexões`} />
         <Tile titulo="Esta rede"><dl className="fatos"><div><dt>Wi-Fi</dt><dd>{ativ ? ativ.wifi || 'sem nome' : '...'}</dd></div><div><dt>Interface</dt><dd>{geral?.trafego?.interface || '...'}</dd></div><div><dt>DNS</dt><dd>{(ativ?.dnsServidores || []).slice(0, 2).join(' ') || '...'}</dd></div></dl></Tile>
+        <Velocidade />
         <Tile className="t4" titulo="Visível para outros aparelhos do Wi-Fi" acao={<Mais href="/portas">Todas as portas</Mais>}>
           {!portas ? <Carregando texto="Lendo as portas..." /> : !expostas.length ? <div className="empty">Nenhuma porta aberta para a rede.</div> : (
             <div className="chips">{expostas.map((p) => <span key={`${p.pid}${p.porta}`} className="chip"><ShieldAlert size={14} /><b>{p.porta}</b>{p.comando}<small>{p.servico || p.usuario}</small></span>)}</div>

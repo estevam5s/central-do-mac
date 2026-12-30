@@ -14,13 +14,24 @@ lê e mexe no Mac é um agente local que só escuta em `127.0.0.1`, alcançado p
 ![Node](https://img.shields.io/badge/Node-22-5FA04E?style=for-the-badge&logo=nodedotjs&logoColor=white)
 ![Swift](https://img.shields.io/badge/Swift-barra_de_menus-F05138?style=for-the-badge&logo=swift&logoColor=white)
 ![macOS](https://img.shields.io/badge/macOS-agente_local-000000?style=for-the-badge&logo=apple&logoColor=white)
-![Versão](https://img.shields.io/badge/vers%C3%A3o-4.0.0-0F766E?style=for-the-badge)
+![Versão](https://img.shields.io/badge/vers%C3%A3o-6.0.0-0F766E?style=for-the-badge)
 
 [No ar](https://mac.estevamsouza.com.br) · [Arquitetura](#arquitetura) · [Páginas](#páginas) · [Instalar no Mac](#instalar-no-mac) · [Segurança](#segurança) · [Publicar](#publicar-na-vps) · [Problemas comuns](#problemas-comuns)
 
 </div>
 
 ---
+
+
+## O que há na 6.0
+
+- **Tendências**: uma leitura por minuto em `~/.mac-control/serie`, guardada por 31 dias, com previsão do disco.
+- **Controles**: volume, tema, tela, manter acordado, abrir site ou programa e mandar texto do celular para o Mac.
+- **Buscar arquivos** (índice do macOS) e **Duplicados** (conteúdo inteiro, sempre sobra uma cópia).
+- **Projetos** Git, **Docker** e **Serviços** do launchd, com registro sem senhas.
+- **Falhas** e **Segurança**, com o caminho para corrigir. Nada de proteção é alterado por aqui.
+
+Testes: `npm run testar`.
 
 ## Endereços
 

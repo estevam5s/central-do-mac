@@ -9,5 +9,7 @@ export async function register() {
     if (process.env.CENTRAL_HOSPEDADO === '1' || process.env.VERCEL) return;
     const { iniciarVigia } = await import('./lib/agente');
     iniciarVigia();
+    const { iniciarSerie } = await import('./lib/serie');
+    iniciarSerie();
   }
 }
